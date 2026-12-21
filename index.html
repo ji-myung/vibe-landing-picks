@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>vibe 랜딩 시안 고르기</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Gaegu:wght@700&family=Orbitron:wght@800&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Courier+Prime:wght@400;700&family=Nanum+Myeongjo:wght@400;800&family=Oswald:wght@600&family=Anton&family=Black+Han+Sans&family=Bodoni+Moda:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=DM+Serif+Display&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@800&family=Noto+Sans+KR:wght@300;400;700&family=Noto+Serif+KR:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--background,#fff);color:var(--foreground,#171717);font:15px/1.55 system-ui,'Noto Sans KR',sans-serif;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.th:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--foreground,#171717);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.top{padding:20px 0 8px}
+.top h1{font-size:20px;line-height:1.35;margin:0 0 10px}
+.top ol{margin:0 0 8px;padding-left:22px}
+.top li{margin:2px 0}
+.top p{margin:0;color:var(--muted-foreground,#6b6b6b)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0 4px}
+.imp{display:none;border:1px solid var(--foreground,#171717);border-radius:var(--radius,8px);background:var(--card,#fff);padding:10px 14px;margin:6px 0 4px}
+.imp.on{display:block}
+.imp b,.imp span{display:block}
+.btn{min-height:44px;min-width:44px;border:1px solid var(--border,#e5e5e5);background:var(--card,#fff);border-radius:var(--radius,8px);padding:8px 16px;font-size:15px;white-space:nowrap}
+.btn[aria-pressed=true],.btn.pri{background:var(--foreground,#171717);color:var(--background,#fff);border-color:var(--foreground,#171717)}
+section{padding:0 0 24px}
+.sh{border-top:1px solid var(--border,#e5e5e5);padding:16px 0 12px}
+.sh b{font-size:17px;display:block}
+.sh small{display:block;color:var(--muted-foreground,#6b6b6b);font-size:14px}
+.sh .cn{display:inline-block;margin-top:6px;font-size:14px;font-weight:700}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card,#fff);border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,8px);overflow:hidden}
+.card.on{border-color:var(--foreground,#171717);box-shadow:0 0 0 1px var(--foreground,#171717)}
+.card[hidden],section[hidden]{display:none}
+.th{position:relative;width:100%;aspect-ratio:8/5;overflow:hidden;cursor:zoom-in;background:#ddd;display:block}
+.th .st,.dv .st{position:absolute;left:0;top:0;transform-origin:0 0}
+.cm{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;font-size:14px}
+.cm span{min-width:0}
+.cm b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fav{min-height:44px;min-width:84px;border:1px solid var(--border,#e5e5e5);background:transparent;border-radius:var(--radius,8px);padding:6px 12px;font-size:15px;white-space:nowrap}
+.fav[aria-pressed=true]{background:var(--foreground,#171717);color:var(--background,#fff);border-color:var(--foreground,#171717)}
+.empty{display:none;padding:28px 0;color:var(--muted-foreground,#6b6b6b)}
+.empty.on{display:block}
+.res{padding:20px 0 28px;border-top:1px solid var(--border,#e5e5e5)}
+.res h2{font-size:17px;margin:0 0 10px}
+.res label{display:block;font-size:14px;margin:10px 0 4px}
+.res input,.res textarea{width:100%;border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,8px);background:var(--card,#fff);color:inherit;padding:10px;font:inherit;display:block;min-height:44px}
+.res textarea{line-height:1.6}
+.res .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.msg{font-size:14px;color:var(--foreground,#171717)}
+details{border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,8px);padding:0 12px;margin-top:16px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+details .in{padding:0 0 12px}
+.bar{position:sticky;bottom:0;z-index:5;margin:0 -16px;padding:10px 16px;background:var(--background,#fff);border-top:1px solid var(--border,#e5e5e5);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bar .t{font-weight:700;font-size:16px}
+.bar .m{flex:1 0 100%;font-size:14px;order:3;display:none}
+.bar .m.on{display:block}
+dialog{width:calc(100% - 24px);max-width:1240px;padding:10px;border:1px solid var(--border,#e5e5e5);border-radius:var(--radius,8px);background:var(--background,#fff);color:var(--foreground,#171717)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dh,.df{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dh{margin-bottom:8px}.df{margin-top:8px}
+.dh b{font-size:15px;min-width:0}
+.dv{position:relative;width:100%;aspect-ratio:8/5;overflow:hidden}
+/* stage (scoped) */
+.st{width:1200px;height:750px;position:relative;overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--b);font-weight:var(--bw);--line:color-mix(in srgb,var(--fg) 24%,transparent);--ph:color-mix(in srgb,var(--fg) 11%,var(--bg));--m:'IBM Plex Mono','Noto Sans KR',ui-monospace,monospace;line-height:1.4}
+.st *{box-sizing:border-box;margin:0}
+.st .ab{position:absolute}
+.st .nv{position:absolute;top:40px;display:flex;align-items:center;gap:30px;font-size:17px}
+.st .lg{font-family:var(--h);font-weight:var(--hw);font-size:32px;line-height:1}
+.st .mn{display:flex;gap:26px}
+.st .sp{flex:1}
+.st .h{font-family:var(--h);font-weight:var(--hw);line-height:1.13;letter-spacing:-.01em}
+.st .sub{font-size:21px;color:var(--mu);line-height:1.5}
+.st .cta{display:inline-flex;gap:12px}
+.st .b1,.st .b2{display:inline-block;padding:13px 26px;font-size:17px;border-radius:var(--r);font-weight:700;white-space:nowrap}
+.st .b1{background:var(--ac);color:var(--on);border:1px solid var(--ac)}
+.st .b2{border:1px solid var(--fg)}
+.st .ph{background:var(--ph);color:var(--mu);display:flex;align-items:flex-end;padding:16px;font-size:15px}
+.st .mono{font-family:var(--m);font-size:14px;letter-spacing:.06em}
+.st .ey{font-family:var(--m);font-size:15px;letter-spacing:.14em;margin-bottom:22px;color:var(--ac)}
+.st .fr{display:flex;border-bottom:3px solid var(--fg)}
+.st .fr>div{padding:12px 18px;border-right:3px solid var(--fg);flex:1}
+.st .fr>div:last-child{border-right:0}
+.st .fr i{display:block;font-style:normal;font-size:13px;color:var(--mu);font-family:var(--m)}
+.st table{border-collapse:collapse;width:100%}
+.st td{padding:13px 10px;border-top:1px solid var(--line);font-size:17px}
+.st .ir{display:flex;gap:20px;border-top:1px solid var(--fg);padding:16px 0;font-size:21px}
+.st .ir span:first-child{font-family:var(--m);color:var(--ac);width:40px}
+.st .ir span:nth-child(2){flex:1}
+.st .pn{border:1px solid var(--line);padding:22px}
+.view .fav,.view .tools,.view #resbox,.view .bar,.view .top{display:none}
+.band{display:none;background:var(--foreground,#171717);color:var(--background,#fff);padding:14px 16px;margin:0 -16px 8px}
+.band.on{display:block}
+.band b{display:block;font-size:19px;overflow-wrap:anywhere}
+.band span{display:block;margin-top:4px;overflow-wrap:anywhere;white-space:pre-wrap}
+.band .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.band .btn{background:transparent;color:inherit;border-color:currentColor}
+.band .btn[aria-pressed=true]{background:var(--background,#fff);color:var(--foreground,#171717)}
+.done{display:none;border:2px solid var(--foreground,#171717);border-radius:var(--radius,8px);padding:14px;margin:14px 0}
+.done.on{display:block}
+.done h3{font-size:16px;margin:14px 0 6px}
+.done h3:first-child{margin-top:0}
+.done p{margin:6px 0}
+.done input{overflow:hidden;text-overflow:ellipsis}
+.hint{font-size:14px;color:var(--muted-foreground,#6b6b6b)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+</style></head><body>
+<div class="wrap">
+<div class="band" id="band" role="status"></div>
+<div class="top"><h1>vibe 랜딩 첫 화면 시안 — 마음에 드는 것을 골라 주세요</h1>
+<ol><li>마음에 드는 시안의 <b>찜</b>을 누릅니다.</li><li>시안을 누르면 크게 볼 수 있습니다.</li><li>맨 아래 <b>선택 완료</b>를 누르고, 만들어진 링크를 보내 주신 분께 전달합니다.</li></ol>
+<p>시안은 방향을 보기 위한 초안이며 사진·문구·수치는 예시입니다.</p></div>
+<div class="imp" id="imp" role="status"></div>
+<div class="tools"><button class="btn" id="only" aria-pressed="false">찜한 것만 보기</button><span class="msg" id="tot"></span></div>
+<main id="wall"></main>
+<div class="empty" id="empty">아직 찜한 시안이 없습니다. 위의 <b>찜한 것만 보기</b>를 다시 눌러 전체를 확인하세요.</div>
+<div class="res" id="resbox"><h2>결과 보내기</h2>
+<label for="nm">보내는 사람 이름 (선택)</label><input id="nm" type="text" maxlength="40" autocomplete="off">
+<label for="op">한 줄 의견 (선택)</label><input id="op" type="text" maxlength="300" autocomplete="off">
+<div class="row"><button class="btn pri" id="cp2">선택 완료</button><span class="msg hint" id="cph"></span><span class="msg" id="cpm" role="status"></span></div>
+<div class="done" id="done"><h3>선택이 정리됐습니다</h3>
+<p id="dmsg"></p>
+<label for="lnk">결과 링크</label><input id="lnk" type="text" readonly>
+<div class="row"><button class="btn pri" id="cl">링크 복사</button><button class="btn" id="sh" hidden>공유하기</button><span class="msg" id="lmsg" role="status"></span></div>
+<p class="hint">이 링크를 보내 주신 분께 카톡 등으로 전달해 주세요.</p>
+<h3>글로 보내기</h3>
+<label for="res">보낼 내용 (아래 글자를 그대로 복사해도 됩니다)</label>
+<textarea id="res" rows="6" readonly></textarea>
+<div class="row"><button class="btn" id="cpt">결과 복사</button></div></div>
+<details id="dt2"><summary>받은 결과 확인하기</summary><div class="in"><label for="imptxt">받은 결과(또는 코드: 줄)를 붙여넣고 불러오기를 누르세요. 지금의 찜은 받은 결과로 바뀝니다.</label><textarea id="imptxt" rows="5"></textarea><div class="row"><button class="btn" id="load">불러오기</button><span class="msg" id="lm" role="status"></span></div></div></details>
+</div>
+<div class="bar"><span class="t" id="bn">찜 0개</span><button class="btn pri" id="cp">선택 완료</button><span class="m" id="bm" role="status"></span></div>
+</div>
+<dialog id="dlg"><div class="dh"><b id="dt"></b><button class="btn" id="dx" aria-label="닫기">닫기 ✕</button></div><div class="dv" id="dv"></div><div class="df"><button class="btn" id="dp">← 이전</button><button class="fav" id="dfv"></button><button class="btn" id="dn">다음 →</button></div></dialog>
+<script>
+// 구글 설문 연동: action 이 비어 있으면 전송하지 않는다.
+const FORM = { action: '', name: '', picks: '', opinion: '', link: '' }; // action = https://docs.google.com/forms/d/e/<ID>/formResponse, 나머지는 entry.<숫자>
+const F={nsk:["'Noto Serif KR',serif",700],nsk4:["'Noto Serif KR',serif",400],gb:["'Gowun Batang','Noto Serif KR',serif",700],gb4:["'Gowun Batang','Noto Serif KR',serif",400],pf:["'Playfair Display','Noto Serif KR',serif",700],cg:["'Cormorant Garamond','Gowun Batang',serif",600],bm:["'Bodoni Moda','Noto Serif KR',serif",700],dm:["'DM Serif Display','Gowun Batang',serif",400],af:["'Abril Fatface','Black Han Sans','Noto Serif KR',serif",400],nm:["'Nanum Myeongjo','Noto Serif KR',serif",800],nm4:["'Nanum Myeongjo','Noto Serif KR',serif",400],nsa:["'Noto Sans KR',sans-serif",700],nsb:["'Noto Sans KR',sans-serif",900],ns4:["'Noto Sans KR',sans-serif",400],nsl:["'Noto Sans KR',sans-serif",300],it:["'Inter Tight','Noto Sans KR',sans-serif",800],an:["Anton,'Black Han Sans','Noto Sans KR',sans-serif",400],bb:["'Bebas Neue','Black Han Sans','Noto Sans KR',sans-serif",400],os:["Oswald,'Black Han Sans','Noto Sans KR',sans-serif",600],bh:["'Black Han Sans','Noto Sans KR',sans-serif",400],ab:["'Archivo Black','Black Han Sans','Noto Sans KR',sans-serif",400],pm:["'IBM Plex Mono','Noto Sans KR',monospace",500],pm4:["'IBM Plex Mono','Noto Sans KR',monospace",400],cp:["'Courier Prime','Noto Sans KR',monospace",700],cp4:["'Courier Prime','Noto Sans KR',monospace",400]};
+const br=t=>t.replace(/\n/g,"<br>");
+const fit=(t,W,b)=>Math.min(b,Math.floor(W*.98/Math.max(...t.split("\n").map(l=>l.length))));
+const hh=(t,W,b,x="")=>`<h1 class="h" style="font-size:${fit(t,W,b)}px;${x}">${br(t)}</h1>`;
+const A=(st,i="")=>`<div class="ab" style="${st}">${i}</div>`;
+const PH=(t,st)=>`<div class="ph ab" style="${st}">${t}</div>`;
+const C=(x="")=>`<span class="cta" style="${x}"><span class="b1">가입 신청</span><span class="b2">로그인</span></span>`;
+const LG=(st,sz=32)=>`<b class="lg ab" style="${st};font-size:${sz}px">vibe</b>`;
+const SB=(t,st="")=>`<p class="sub" style="${st}">${t}</p>`;
+const MO=(t,st="")=>`<div class="mono ab" style="${st}">${t}</div>`;
+const LD=(a,b,fs=20,x="")=>`<div style="display:flex;gap:10px;align-items:baseline;font-size:${fs}px;padding:5px 0;${x}"><span>${a}</span><i style="flex:1;border-bottom:2px dotted var(--line)"></i><span>${b}</span></div>`;
+const BC=st=>A(st+";background:repeating-linear-gradient(90deg,var(--fg) 0 3px,transparent 3px 5px,var(--fg) 5px 6px,transparent 6px 10px,var(--fg) 10px 14px,transparent 14px 16px)");
+const STP=(t,st,col="var(--ac)")=>A(`${st};border:4px solid ${col};color:${col};padding:6px 16px;font-family:var(--m);font-weight:700;letter-spacing:.16em;font-size:24px;border-radius:6px;opacity:.88;white-space:nowrap`,t);
+const DOTS=(st,n=1)=>A(st+";background:repeating-linear-gradient(90deg,var(--fg) 0 16px,transparent 16px 36px);opacity:.9");
+const STR=(st)=>A(st+";background:repeating-linear-gradient(115deg,var(--fg) 0 48px,var(--bg) 48px 96px)");
+const TC=(n)=>"00:0"+(n%10)+":"+String((n*7)%60).padStart(2,"0")+":12";
+const NV=(items,st)=>A(`${st};display:flex;gap:26px;font-size:17px;align-items:center`,items.map(m=>`<span>${m}</span>`).join(""));
+const R=[];
+const S=(cat,name,pal,fo,r,fn)=>{const p=pal.split(" "),f=fo.split("/");R.push({cat,name,pal:p,h:F[f[0]],b:F[f[1]],r,fn})};
+const lum=h=>{const c=[0,2,4].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+
+const BILL=(t,w,fs=10)=>`<div style="width:${w}px;font-family:'Noto Sans KR',sans-serif;font-weight:300;font-size:${fs}px;line-height:1.35;letter-spacing:.02em;text-align:center">${t}</div>`;
+const CRED="기획 vibe 포털팀 · 섭외 담당 매니저 · 심의 확인 광고 가이드 점검 · 출연 유튜버 (예시) · 특별 출연 인플루언서 (협의) · 협찬 PPL 파트너 · 촬영 현장 코디네이터 · 편집 자문 · 업로드 일정 관리 · 정산 리포트 · 회원 병원 전용 열람";
+/* ===== 0 고정 5개 ===== */
+S(0,"뷰파인더 프레임 · REC","2a2c2e f4f4f0 e5322b b9bbb8","nsa/pm",0,s=>
+ PH("카메라 화면 · 병원 로비 스틸 자리","left:0;top:0;width:1200px;height:750px;background:#3b3d40;align-items:center;justify-content:center;font-size:18px")+
+ A("left:40px;top:40px;right:40px;bottom:40px;border:2px solid rgba(255,255,255,.55)")+
+ [["left:40px;top:40px;border-width:6px 0 0 6px"],["right:40px;top:40px;border-width:6px 6px 0 0"],["left:40px;bottom:40px;border-width:0 0 6px 6px"],["right:40px;bottom:40px;border-width:0 6px 6px 0"]].map(x=>A(`${x[0]};width:60px;height:60px;border:solid #fff`)).join("")+
+ A("left:68px;top:62px;display:flex;gap:14px;align-items:center;color:#fff;font-family:var(--m);font-size:20px",`<i style="width:18px;height:18px;border-radius:50%;background:var(--ac);display:block"></i>REC <span style="margin-left:16px">00:12:38:07</span>`)+
+ MO("4K · 24p · ISO 800 · BAT ▮▮▮▯","right:70px;top:66px;color:#fff;font-size:18px")+
+ A("left:560px;top:340px;width:80px;height:2px;background:#fff;opacity:.7")+A("left:599px;top:301px;width:2px;height:80px;background:#fff;opacity:.7")+
+ A("left:68px;bottom:70px;width:760px;background:rgba(10,10,10,.82);padding:28px 34px;color:#fff",hh("유튜버가 병원을\n소개하는 방식",690,62,"color:#fff")+SB("승인 회원 전용 협찬 포털 · 섭외부터 업로드까지","color:#d6d6d2;font-size:19px;margin-top:12px"))+
+ A("right:68px;bottom:70px",C("flex-direction:column"))+LG("left:0;right:0;top:62px;text-align:center;color:#fff",26));
+
+S(0,"스플릿 롤 + 미리보기","16251f e7efe9 d8c26a 8da398","nsa/ns4",0,s=>
+ PH("다음 영상 미리보기 · 자리","left:60px;top:60px;width:430px;height:242px;background:#22362d")+
+ A("left:60px;top:322px;width:430px",`<div class="mono" style="color:var(--ac)">NEXT · 00:07</div>${hh("유튜버\n캐스팅 안내",430,56,"margin-top:10px")}${SB("가입 신청 후 승인되면 열람","font-size:17px;margin:12px 0 18px")}${C()}`)+
+ A("left:600px;top:0;bottom:0;width:560px;overflow:hidden;text-align:center;font-size:21px;line-height:2.1",`<div style="padding-top:60px;color:var(--mu)">——— 제작 ———</div>`+["기획|vibe 포털팀","섭외|담당 매니저","촬영 진행|현장 코디네이터","심의 확인|광고 가이드 점검","출연|유튜버 (예시)","조연|인플루언서 · 연예인 · PPL"].map(x=>`<div><span style="color:var(--mu);font-size:15px">${x.split("|")[0]}</span><br>${x.split("|")[1]}</div>`).join("")));
+
+
+S(0,"FIN 단독 타이틀","141010 f0e4d6 d6402c 9a8b7e","an/nsl",0,s=>
+ A("left:0;right:0;top:60px;text-align:center;font-size:360px;line-height:1;font-family:var(--h);color:var(--ac)","FIN")+
+ A("left:0;right:0;top:450px;text-align:center",hh("유튜버 이야기는\n계속됩니다",1000,64))+
+ A("left:0;right:0;bottom:56px;display:flex;justify-content:center;gap:40px;align-items:center",`<span class="mono" style="color:var(--mu)">회원 전용 · 협찬 · PPL</span>${C()}`));
+
+
+S(0,"선버스트 석판 포스터","e5b43a 2a1608 2a1608 5e3f12","af/nsa",0,s=>
+ A("left:50px;top:25px;width:560px;height:700px;background:repeating-conic-gradient(from 0deg at 50% 62%,#e5b43a 0 7deg,#f0c75a 7deg 14deg);border:5px solid var(--fg);overflow:hidden;text-align:center;padding:28px",
+ `<div style="background:var(--fg);color:#f6e7c1;display:inline-block;padding:6px 20px;font-family:var(--m);font-size:14px;letter-spacing:.2em">NOW SHOWING · 개봉 예정 (예시)</div><div style="position:relative;top:0">${hh("유튜버가\n온다",480,150,"margin:20px 0 0;line-height:.95")}</div><div style="position:absolute;left:30px;right:30px;bottom:24px;background:var(--fg);color:#f6e7c1;padding:12px">${BILL(CRED.slice(0,150),500,10)}</div>`)+
+ A("left:690px;top:200px;width:440px",SB("유튜버 협찬 포털, 회원 병원에게 먼저 열립니다.","font-size:24px;margin-bottom:26px")+C()));
+
+
+S(0,"티켓 3장 겹침","e9e2d6 1b1b1b c8321f 6f695d","bh/pm4",0,s=>
+ [["f2c230",-6,70,60],["f4efe3",3,130,200],["c8321f",-2,60,360]].map((x,k)=>A(`left:${x[2]+k*30}px;top:${x[3]}px;width:690px;height:190px;background:#${x[0].replace("#","")};color:${k==2?"#f4efe3":"#1b1b1b"};--fg:${k==2?"#f4efe3":"#1b1b1b"};transform:rotate(${x[1]}deg);border:3px solid #1b1b1b;display:flex;align-items:center;justify-content:space-between;padding:0 34px`,`<div><div class="mono" style="font-size:13px">ADMIT ONE · ${["섭외","촬영","업로드"][k]}</div><div class="h" style="font-size:${k==1?64:58}px;line-height:1.1">${["유튜버 섭외권","유튜버 촬영권","유튜버 업로드권"][k]}</div></div><div style="border-left:3px dashed currentColor;padding-left:26px;font-family:var(--m);font-size:15px">NO.0${k+1}<br>예시</div>`)).join("")+
+ A("left:940px;top:210px;width:220px",LG("position:static;display:block;margin-bottom:16px",40)+SB("회원 병원 전용 포털","font-size:18px;margin-bottom:20px")+C("flex-direction:column;align-items:flex-start")));
+
+
+Object.assign(F,{gg:["Gaegu,'Nanum Myeongjo','Noto Sans KR',cursive",700],or:["Orbitron,'Noto Sans KR',sans-serif",800]});
+let _uid=0;
+const CRN=(ins,len=60,bw=6,col="#fff")=>[[`left:${ins}px;top:${ins}px`,`${bw}px 0 0 ${bw}px`],[`right:${ins}px;top:${ins}px`,`${bw}px ${bw}px 0 0`],[`left:${ins}px;bottom:${ins}px`,`0 0 ${bw}px ${bw}px`],[`right:${ins}px;bottom:${ins}px`,`0 ${bw}px ${bw}px 0`]].map(x=>A(`${x[0]};width:${len}px;height:${len}px;border:solid ${col};border-width:${x[1]}`)).join("");
+const RL=[["기획","vibe 포털팀"],["섭외","담당 매니저"],["촬영 진행","현장 코디네이터"],["심의 확인","광고 가이드 점검"],["출연","유튜버 (예시)"],["조연","인플루언서 · 연예인 · PPL"]];
+const RO=(st,fs=21,al="center",rows=RL)=>A(`${st};text-align:${al};font-size:${fs}px;line-height:2;display:flex;flex-direction:column;justify-content:center`,rows.map(x=>`<div><span style="color:var(--mu);font-size:${Math.round(fs*.72)}px">${x[0]}</span><br>${x[1]}</div>`).join(""));
+const FADE="-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)";
+const RAYS=(c1,c2,at,step=7)=>`repeating-conic-gradient(from 0deg at ${at},${c1} 0 ${step}deg,${c2} ${step}deg ${step*2}deg)`;
+const HT=(st,op=.16)=>A(`${st};background:radial-gradient(circle,rgba(0,0,0,${op}) 1.2px,transparent 1.9px) 0 0/7px 7px;pointer-events:none`);
+const HIST=(w,h,col,c,sp)=>{let p="";for(let i=0;i<64;i++){const x=i/63;const v=Math.min(1,Math.exp(-Math.pow((x-c)/sp,2))*.85+Math.exp(-Math.pow((x-c-.3)/.08,2))*.28+.06*Math.abs(Math.sin(i*1.9+c*9)));p+=`<rect x="${(i*w/64).toFixed(1)}" y="${(h-v*h).toFixed(1)}" width="${(w/64-1.5).toFixed(1)}" height="${(v*h).toFixed(1)}" fill="${col}"/>`}return `<svg width="${w}" height="${h}" style="position:absolute;left:0;top:0;mix-blend-mode:screen">${p}</svg>`};
+const TK=(st,col,tc,inner,stub,opt="")=>A(`${st};background:${col};color:${tc};--fg:${tc};border:3px solid #1b1b1b;display:flex;align-items:stretch;${opt}`,`<div style="flex:1;padding:0 30px;display:flex;flex-direction:column;justify-content:center;min-width:0">${inner}</div><div style="position:relative;border-left:3px dashed currentColor;padding:0 24px;font-family:var(--m);font-size:15px;display:flex;flex-direction:column;justify-content:center;white-space:nowrap;line-height:1.6"><i style="position:absolute;left:-15px;top:-16px;width:26px;height:26px;border-radius:50%;background:var(--bg)"></i><i style="position:absolute;left:-15px;bottom:-16px;width:26px;height:26px;border-radius:50%;background:var(--bg)"></i>${stub}</div>`);
+
+/* ===== 1 카메라의 눈 ===== */
+S(1,"포커스 피킹 윤곽","1b1d1f f2f3ef 7cff3a a7aaa5","nsa/pm",0,s=>
+ PH("카메라 화면 · 상담실 스틸 자리","left:0;top:0;width:1200px;height:750px;background:#2a2d2f")+
+ A("left:90px;top:130px;width:300px;height:340px;border:3px dashed #4a4e50")+A("left:130px;top:170px;width:220px;height:260px;border:3px dashed #3c4042")+
+ A("left:580px;top:50px",`<svg width="560" height="540" viewBox="0 0 560 540" fill="none" stroke="#7cff3a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="280" cy="190" r="118"/><path d="M50 540C50 370 150 320 280 320S510 370 510 540"/><path d="M232 172h24M304 172h24M242 238Q280 268 318 238"/><path d="M246 314l34 64 34-64"/></svg>`)+
+ MO("PEAKING · ON · HIGH","left:60px;top:56px;color:#7cff3a;font-size:20px")+MO("AF-S · 0.8m","right:60px;top:56px;color:#fff;font-size:20px")+
+ A("left:360px;top:60px;width:300px;height:22px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 15px);opacity:.7")+A("left:506px;top:48px;width:8px;height:46px;background:#7cff3a")+
+ A("left:60px;bottom:60px;width:720px;background:rgba(10,10,10,.86);padding:26px 32px;color:#fff",hh("유튜버 얼굴에\n초점을 맞춥니다",650,64,"color:#fff")+SB("승인 회원 병원 전용 · 협찬 섭외 포털","color:#d2d4d0;font-size:19px;margin-top:10px"))+
+ A("right:60px;bottom:60px",C("flex-direction:column"))+LG("left:0;right:0;top:100px;text-align:center;color:#fff",24));
+
+S(1,"히스토그램 RGB","15171a e9ecef f2a33a 8d949c","it/pm",0,s=>
+ A("left:60px;top:60px;width:640px;height:370px;border:2px solid var(--line);background:#0c0d0f",HIST(640,370,"#ff4b3e",.32,.16)+HIST(640,370,"#46d66a",.5,.2)+HIST(640,370,"#4a8dff",.68,.15)+
+ `<div style="position:absolute;left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 160px)"></div>`)+
+ MO("HISTOGRAM · RGB · 예시","left:60px;top:440px;font-size:15px;color:var(--mu)")+MO("SHADOWS","left:60px;top:466px;font-size:14px")+MO("HIGHLIGHTS","left:620px;top:466px;font-size:14px")+
+ A("left:60px;top:520px;width:760px",hh("유튜버 노출,\n균형 있게 맞춥니다",760,58)+SB("그래프가 한쪽으로 쏠리지 않게, 섭외부터 업로드까지","font-size:20px;margin-top:12px"))+
+ A("left:760px;top:60px;width:380px;border:2px solid var(--line);padding:22px;font-family:var(--m);font-size:16px;line-height:2.1","<b style='color:var(--ac)'>EXPOSURE</b><br>ISO 800<br>f/2.8 · 1/50<br>WB 5600K<br>유튜버 · CAM A")+
+ A("right:60px;bottom:70px",C("flex-direction:column;align-items:flex-start"))+LG("right:60px;top:380px",34));
+
+S(1,"제브라 하이라이트","202225 f3f2ee ffd84a b4b6b0","bb/nsa",0,s=>
+ PH("카메라 화면 · 창가 상담 스틸 자리","left:0;top:0;width:1200px;height:750px;background:#34373a")+
+ A("left:690px;top:70px;width:420px;height:360px;background:repeating-linear-gradient(45deg,#f6f6f2 0 9px,#1a1a1a 9px 18px);opacity:.88;border:3px solid #fff")+
+ A("left:90px;top:120px;width:380px;height:290px;background:repeating-linear-gradient(45deg,rgba(246,246,242,.9) 0 9px,transparent 9px 18px);opacity:.55")+
+ MO("ZEBRA 70 · 창가 영역 노출 경고","left:690px;top:446px;color:#ffd84a;font-size:18px")+MO("IRE 70%","left:60px;top:50px;color:#fff;font-size:20px")+
+ A("left:60px;top:470px;right:60px;bottom:60px;display:flex;justify-content:space-between;align-items:flex-end;background:rgba(10,10,10,.84);padding:26px 34px",`<div>${hh("유튜버 조명,\n하이라이트부터 확인",760,92,"color:#fff;line-height:1")}</div>${C("flex-direction:column")}`)+LG("right:70px;top:46px;color:#fff",26));
+
+S(1,"줌 눈금 50mm","e6dfcc 1a1a17 d2402a 7b7463","os/nsa",0,s=>{
+ const L=[[24,0],[35,230],[50,470],[85,740],[135,1020]];
+ return A("left:60px;top:70px;width:900px",hh("유튜버 얼굴을\n50mm 에 담습니다",900,88,"line-height:1.05"))+
+ A("left:60px;top:370px;width:1080px;height:150px;background:var(--fg);color:var(--bg);border-radius:6px",
+  `<div style="position:absolute;left:0;right:0;top:0;height:50px;background:repeating-linear-gradient(90deg,var(--bg) 0 2px,transparent 2px 14px)"></div><div style="position:absolute;left:0;right:0;top:0;height:78px;background:repeating-linear-gradient(90deg,var(--bg) 0 3px,transparent 3px 98px)"></div>`+L.map(x=>`<div class="mono" style="position:absolute;left:${x[1]+22}px;top:92px;font-size:26px;color:var(--bg)">${x[0]}</div>`).join(""))+
+ A("left:470px;top:344px;width:0;height:0;border:16px solid transparent;border-top:28px solid var(--ac)")+A("left:489px;top:372px;width:4px;height:146px;background:var(--ac)")+
+ MO("ZOOM · MM · 광각에서 망원까지","left:60px;top:546px;font-size:16px;color:var(--mu)")+
+ A("left:60px;bottom:56px;right:60px;display:flex;justify-content:space-between;align-items:center",SB("승인 회원 병원 전용 · 유튜버 협찬 포털","font-size:21px")+C())+LG("right:60px;top:70px",40)});
+
+S(1,"조리개 링 다이얼","1a1a1c f2efe6 ff7a1a 9d9a92","os/nsa",0,s=>{
+ let t="";["1.4","2","2.8","4","5.6","8","11","16","22"].forEach((v,i)=>{const d=-120+i*30,a=d*Math.PI/180,x=300+Math.sin(a)*205,y=300-Math.cos(a)*205;t+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="#f2efe6" font-size="30" font-family="Oswald,Noto Sans KR,sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(${d} ${x.toFixed(1)} ${y.toFixed(1)})">${v}</text>`});
+ return A("left:50px;top:75px",`<svg width="600" height="600" viewBox="0 0 600 600"><circle cx="300" cy="300" r="292" fill="#2a2a2d"/><circle cx="300" cy="300" r="262" fill="none" stroke="#4a4a4e" stroke-width="42" stroke-dasharray="4 7"/><circle cx="300" cy="300" r="238" fill="#151517" stroke="#555" stroke-width="3"/><circle cx="300" cy="300" r="140" fill="#0b0b0c" stroke="#3a3a3d" stroke-width="10"/><circle cx="300" cy="300" r="70" fill="none" stroke="#2c2c2f" stroke-width="3"/><path d="M300 6l-18-30h36z" fill="#ff7a1a" transform="translate(0 30)"/>${t}</svg>`)+
+ A("left:720px;top:170px;width:440px",MO("APERTURE · f/2.8","position:static;color:var(--ac);font-size:18px;margin-bottom:20px")+hh("유튜버와 병원,\n알맞은 거리를\n맞춥니다",440,60,"line-height:1.2")+SB("승인 회원 전용 협찬 포털","font-size:20px;margin:22px 0 28px")+C())+LG("left:720px;top:70px",36)});
+
+S(1,"렌즈 각인 링","101010 ece8dc c9a45a a39e90","cg/nsa",0,s=>{
+ const id="lc"+(++_uid),id2="lc2"+_uid,mk=(r,id)=>`<path id="${id}" d="M 380 380 m -${r} 0 a ${r} ${r} 0 1 1 ${2*r} 0 a ${r} ${r} 0 1 1 -${2*r} 0" fill="none"/>`;
+ return A("left:420px;top:-10px",`<svg width="760" height="760" viewBox="0 0 760 760"><circle cx="380" cy="380" r="372" fill="#1b1b1b" stroke="#4b4b4b" stroke-width="4"/>${mk(332,id)}${mk(268,id2)}<text font-family="'IBM Plex Mono','Noto Sans KR',monospace" font-size="27" fill="#ece8dc" letter-spacing="3"><textPath href="#${id}" textLength="2070" lengthAdjust="spacing">VIBE 50mm 1:1.4 · 유튜버 협찬 · ∅77 · MADE FOR 병원 · VIBE 50mm 1:1.4 · 유튜버 · </textPath></text><text font-family="'IBM Plex Mono','Noto Sans KR',monospace" font-size="24" fill="#c9a45a" letter-spacing="3"><textPath href="#${id2}" textLength="1670" lengthAdjust="spacing">SERIAL 예시 0000 · MULTI COATED · 유튜버 포털 · 회원 전용 · AF MF · </textPath></text><circle cx="380" cy="380" r="205" fill="#0a0a0a" stroke="#555" stroke-width="6"/><circle cx="380" cy="380" r="150" fill="#101114" stroke="#2f3135" stroke-width="12"/><circle cx="380" cy="380" r="80" fill="#16181b" stroke="#c9a45a" stroke-width="3"/><circle cx="330" cy="330" r="22" fill="#2a2d31"/></svg>`)+
+ A("left:60px;top:200px;width:560px",hh("유튜버의 시선으로\n병원을 봅니다",560,64,"line-height:1.2")+SB("렌즈에 새겨진 이름처럼 또렷하게","font-size:21px;margin:20px 0 30px")+C())+LG("left:60px;top:70px",36)});
+
+S(1,"노출계 바늘","d9d4c5 1a1a18 d2402a 6f6a5c","dm/nsa",0,s=>{
+ let t="";for(let i=-30;i<=30;i++){const a=i*Math.PI/180*2,x1=330+Math.sin(a)*270,y1=380-Math.cos(a)*270,l=i%10==0?44:i%5==0?30:16,x2=330+Math.sin(a)*(270-l),y2=380-Math.cos(a)*(270-l);t+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#1a1a18" stroke-width="${i%10==0?4:2}"/>`;if(i%10==0){const r=210,xx=330+Math.sin(a)*r,yy=380-Math.cos(a)*r;t+=`<text x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" font-size="28" font-family="IBM Plex Mono,Noto Sans KR,monospace" text-anchor="middle" fill="#1a1a18">${i==0?"0":(i>0?"+":"−")+Math.abs(i)/10}</text>`}}
+ return A("left:50px;top:90px;width:680px;height:470px;background:#efe9d8;border:6px solid #1a1a18;border-radius:20px 20px 0 0;overflow:hidden",`<svg width="668" height="458" viewBox="0 0 660 460">${t}<line x1="330" y1="380" x2="338" y2="150" stroke="#d2402a" stroke-width="4"/><circle cx="330" cy="380" r="22" fill="#1a1a18"/></svg>`)+
+ MO("EV · 노출 보정 0","left:50px;top:580px;font-size:18px;color:var(--mu)")+
+ A("left:790px;top:130px;width:360px",hh("유튜버 노출,\n정중앙에\n맞춥니다",360,58,"line-height:1.2")+SB("과하지도 모자라지도 않게","font-size:20px;margin:20px 0 26px")+C("flex-direction:column;align-items:flex-start"))+LG("left:790px;top:60px",34)});
+
+S(1,"타임코드 번인 · 가이드","0c0d0e f2f2ee ff4a3d aeb0ac","pm/pm",0,s=>
+ PH("시사본 화면 · 자리","left:0;top:0;width:1200px;height:750px;background:#2d3033")+
+ A("left:0;top:0;right:0;height:90px;background:#000")+A("left:0;bottom:0;right:0;height:90px;background:#000")+
+ A("left:60px;top:100px;right:60px;bottom:100px;border:2px dashed rgba(255,255,255,.55)")+A("left:96px;top:130px;right:96px;bottom:130px;border:2px dashed rgba(255,255,255,.3)")+
+ A("left:400px;top:90px;width:2px;height:570px;background:rgba(255,255,255,.22)")+A("left:800px;top:90px;width:2px;height:570px;background:rgba(255,255,255,.22)")+A("left:0;top:280px;right:0;height:2px;background:rgba(255,255,255,.22)")+A("left:0;top:470px;right:0;height:2px;background:rgba(255,255,255,.22)")+
+ MO("TC 01:02:14:09   REEL 07   SCENE 12","left:50px;top:30px;color:#fff;font-size:26px;letter-spacing:.1em")+MO("검토용 · 유출 금지","right:50px;top:36px;color:var(--ac);font-size:20px")+
+ MO("2.39:1 · ACTION SAFE 93% · TITLE SAFE 90%","left:50px;bottom:34px;color:#fff;font-size:18px")+
+ A("left:150px;top:330px;width:900px;text-align:center;color:#fff",hh("유튜버 시사본,\n가이드선 안에서 확인",900,70,"color:#fff;text-shadow:0 2px 12px #000"))+
+ A("right:50px;bottom:12px",C("transform:scale(.7);transform-origin:100% 100%")));
+
+/* ===== 2 현장의 물건 ===== */
+S(2,"분필 클래퍼 칠판","6d5a42 f1eee6 f2d16b c7bda8","gg/gg",0,s=>
+ A("left:120px;top:80px;width:960px;height:96px;background:repeating-linear-gradient(115deg,#f1eee6 0 60px,#161616 60px 120px);border:6px solid #161616;transform:rotate(-5deg);transform-origin:0 100%")+
+ A("left:120px;top:186px;width:960px;height:500px;background:#26342d;border:14px solid #a98a58;color:#f1eee6;padding:36px 52px",
+ `<div style="display:flex;gap:46px;font-size:34px;border-bottom:3px solid #f1eee666;padding-bottom:12px"><span>SCENE 12</span><span>TAKE 03</span><span>ROLL B</span></div>${hh("유튜버 오늘의 촬영\n준비 완료!",860,100,"margin-top:26px;color:#f1eee6;line-height:1.1")}<div style="font-size:30px;margin-top:20px;color:#f2d16b">협찬 · PPL 조연 · 심의 체크 ✓</div>`)+
+ A("left:880px;top:540px",C("flex-direction:column"))+LG("left:120px;top:20px;color:#f1eee6",34));
+
+S(2,"컬러 스틱 클래퍼","f6f3ec 1b1b1b e5322b 77736a","nsa/ns4",0,s=>
+ A("left:70px;top:70px;width:1060px;height:90px;background:repeating-linear-gradient(115deg,#e5322b 0 70px,#f2c230 70px 140px,#2f9e5b 140px 210px,#2a6fd0 210px 280px,#f6f3ec 280px 350px);border:5px solid var(--fg);transform:rotate(-3deg);transform-origin:0 100%")+
+ A("left:70px;top:176px;width:1060px;height:300px;background:#fff;border:5px solid var(--fg);padding:34px 44px",`<div class="mono" style="color:var(--mu);margin-bottom:10px">PROD. vibe 포털 · SCENE 05 · TAKE 02 · 예시</div>${hh("유튜버 섭외, 색깔 있게\n시작합니다",960,92,"line-height:1.08")}`)+
+ A("left:70px;top:520px;width:640px",SB("협찬 · 인플루언서 · PPL 연결은 승인 회원에게만 열립니다.","font-size:22px"))+A("left:70px;bottom:60px",C())+
+ A("right:70px;bottom:60px;width:300px;height:170px;background:repeating-linear-gradient(90deg,#e5322b 0 20%,#f2c230 20% 40%,#2f9e5b 40% 60%,#2a6fd0 60% 80%,#1b1b1b 80% 100%);border:4px solid var(--fg)")+LG("right:70px;top:500px;display:none",1));
+
+S(2,"디지털 슬레이트 LED","0b0c0d f1efe8 ff3b30 8d8a82","nsa/pm",0,s=>
+ A("left:60px;top:70px;width:1080px;height:80px;background:repeating-linear-gradient(115deg,#f1efe8 0 60px,#0b0c0d 60px 120px);border:5px solid #f1efe8;transform:rotate(-2deg);transform-origin:0 100%")+
+ A("left:60px;top:160px;width:1080px;height:520px;background:#161819;border:5px solid #f1efe8;padding:30px 40px",
+ `<div style="display:flex;gap:40px;font-family:'Orbitron',sans-serif;color:#ff3b30;font-size:96px;text-shadow:0 0 18px rgba(255,59,48,.65);line-height:1"><span>12</span><span>03</span><span>B</span></div><div class="mono" style="display:flex;gap:130px;color:var(--mu);margin:8px 0 22px"><span>SCENE</span><span>TAKE</span><span>ROLL</span></div><div style="border-top:2px solid #3a3d40;padding-top:22px">${hh("유튜버 촬영,\nLED 신호에 맞춰 시작",920,70)}</div><div style="margin-top:22px;display:flex;justify-content:space-between;align-items:center"><span class="mono" style="color:var(--mu)">TC 10:24:08:12 · 예시</span>${C()}</div>`)+LG("left:60px;top:22px;display:none",1));
+
+S(2,"디렉터 체어 등판","d8cdb6 1a1713 1a1713 6f6552","bh/nsa",0,s=>
+ A("left:210px;top:40px;width:30px;height:670px;background:#3a2a1a")+A("left:960px;top:40px;width:30px;height:670px;background:#3a2a1a")+A("left:170px;top:20px;width:860px;height:34px;background:#4a3722;border-radius:4px")+
+ A("left:240px;top:90px;width:720px;height:480px;background:#c8b48a;border-top:14px solid #1a1713;border-bottom:14px solid #1a1713;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center",`<div class="mono" style="letter-spacing:.5em;font-size:22px;margin-bottom:6px">DIRECTOR · 전용석</div>${hh("유튜버\n님 자리",640,200,"line-height:.95;letter-spacing:.04em;color:#1a1713")}<div class="mono" style="margin-top:12px;font-size:18px">인플루언서 · 연예인 · PPL 은 옆 의자</div>`)+
+ A("left:210px;top:590px;width:780px;height:16px;background:#4a3722")+A("left:260px;top:606px;width:14px;height:130px;background:#3a2a1a;transform:rotate(14deg)")+A("left:926px;top:606px;width:14px;height:130px;background:#3a2a1a;transform:rotate(-14deg)")+
+ A("left:20px;top:300px;writing-mode:vertical-rl;display:none")+
+ LG("left:40px;top:40px",36)+A("right:34px;bottom:50px;display:none")+A("left:300px;bottom:30px;display:none")+A("left:0;right:0;bottom:36px;display:flex;justify-content:center;display:none")+A("right:30px;top:140px;width:150px;display:none")+A("left:1040px;top:420px;width:150px",C("flex-direction:column;align-items:stretch;text-align:center;gap:10px;transform:scale(.7);transform-origin:0 0")));
+
+S(2,"바닥 마킹 T 마크","8d8a84 1b1b1b e5322b 3b3a37","nsa/gg",0,s=>
+ A("left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 238px,rgba(0,0,0,.12) 238px 240px),repeating-linear-gradient(0deg,transparent 0 238px,rgba(0,0,0,.12) 238px 240px)")+
+ [["#f2c230",90,330,-6,"유튜버 A"],["#e5322b",330,450,4,"PPL 자리"],["#f4f1e8",600,360,-3,"인플루언서"]].map(x=>A(`left:${x[1]}px;top:${x[2]}px;transform:rotate(${x[3]}deg)`,`<div style="width:180px;height:34px;background:${x[0]};opacity:.95"></div><div style="width:34px;height:110px;background:${x[0]};margin:0 0 0 73px;opacity:.95"></div><div style="font-family:Gaegu,'Noto Sans KR',cursive;font-weight:700;font-size:30px;position:absolute;left:0;top:0;width:180px;text-align:center;line-height:34px;color:#111">${x[4]}</div>`)).join("")+
+ A("left:60px;top:60px;width:760px",hh("유튜버 자리는\n테이프로 표시합니다",760,76,"line-height:1.12;color:#111"))+
+ A("left:840px;top:430px;width:300px",SB("승인 회원 병원 전용 협찬 포털","font-size:20px;margin-bottom:18px;color:#111")+C("flex-direction:column;align-items:flex-start"))+LG("left:850px;top:60px;color:#111",38));
+
+S(2,"케이블 라벨 테이프","1c1d1f f1efe8 f2c230 9c9b95","gg/pm",0,s=>
+ [["left:60px;top:60px;width:900px;transform:rotate(-1.5deg)","#f2eee2","#111"],["left:120px;top:250px;width:820px;transform:rotate(1deg)","#f2c230","#111"],["left:80px;top:400px;width:760px;transform:rotate(-.8deg)","#f2eee2","#111"],["left:200px;top:520px;width:720px;transform:rotate(1.4deg)","#e5322b","#fff"]].map((x,i)=>A(`${x[0]};height:${i==0?170:i==1?120:90}px;background:${x[1]};color:${x[2]};display:flex;align-items:center;padding:0 40px;box-shadow:0 2px 0 rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,99% 15%,100% 30%,99% 50%,100% 70%,99% 85%,100% 100%,0 100%,1% 85%,0 70%,1% 50%,0 30%,1% 15%)`,i==0?hh("유튜버 장비\n라벨링 완료",760,70,"color:#111;font-family:Gaegu,'Noto Sans KR',cursive;font-weight:700;line-height:1.02"):`<span style="font-family:Gaegu,'Noto Sans KR',cursive;font-weight:700;font-size:${i==1?46:40}px;white-space:nowrap">${["","CAM A · 유튜버 상담석 → 모니터","LIGHT 2 · 인플루언서 인터뷰 · 예시","PPL 소품 박스 · 확인 후 개봉"][i]}</span>`)).join("")+
+ A("left:1000px;top:260px;width:160px",C("flex-direction:column;transform:scale(.85);transform-origin:0 0"))+LG("left:1000px;top:90px",40)+MO("가입 신청 · 로그인","left:1000px;top:200px;font-size:14px;color:var(--mu);display:none"));
+
+S(2,"필름 캔 라벨","2b231b f3ead7 d9a441 a89a80","nm/pm",0,s=>
+ A("left:40px;top:40px;width:670px;height:670px;border-radius:50%;background:#aaa59a;border:12px solid #7e7a70;box-shadow:inset 0 0 0 26px #b9b4a8,inset 0 0 0 30px #8f8b80")+
+ A("left:105px;top:105px;width:540px;height:540px;border-radius:50%;background:#f3ead7;color:#2b231b;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px solid #2b231b;--fg:#2b231b",`<div class="mono" style="font-size:15px">35mm · REEL 07 · 예시</div>${hh("유튜버\n촬영분",380,128,"color:#2b231b;margin:10px 0")}<div class="mono" style="font-size:15px;border-top:2px solid #2b231b;padding-top:10px">PROD. vibe 포털 · SCENE 12 – 14</div>`)+
+ A("left:318px;top:44px;width:26px;height:58px;background:#7e7a70;border-radius:0 0 10px 10px")+
+ A("left:770px;top:210px;width:380px",SB("현장에서 온 필름 캔처럼 한 통씩 정리합니다.","font-size:21px;margin-bottom:28px")+C("flex-direction:column;align-items:flex-start"))+LG("left:770px;top:90px",38));
+
+S(2,"조명 젤 컬러칩","f1ede4 1b1b1b e5322b 77736a","nsa/pm",0,s=>
+ A("left:60px;top:60px;width:900px",hh("유튜버 조명 톤,\n칩으로 고릅니다",900,96,"line-height:1.08"))+
+ A("left:60px;top:330px;right:60px;display:flex;gap:14px",[["#f4b83c","GEL 01","웜 앰버"],["#e56a2a","GEL 02","선셋"],["#d9382c","GEL 03","레드"],["#37a869","GEL 04","그린"],["#3fb6c4","GEL 05","시안"],["#2f6cc9","GEL 06","블루"],["#e7e1c9","GEL 07","뉴트럴"],["#c9c4b4","GEL 08","ND 0.3"]].map(x=>`<div style="flex:1;background:#fff;padding:10px 10px 14px;border:2px solid #1b1b1b"><div style="height:200px;background:${x[0]};border:2px solid #1b1b1b;position:relative"><i style="position:absolute;left:50%;top:12px;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:#f1ede4;border:2px solid #1b1b1b"></i></div><div class="mono" style="margin-top:10px;font-size:14px">${x[1]}</div><div style="font-size:15px">${x[2]}</div></div>`).join(""))+
+ A("left:60px;bottom:50px;right:60px;display:flex;justify-content:space-between;align-items:center",SB("승인 회원 병원 전용 · 유튜버 협찬 포털","font-size:20px")+C())+LG("right:60px;top:70px",40));
+
+/* ===== 3 촬영 순간의 연출 ===== */
+S(3,"카운트다운 리더","d6d3c8 1a1a18 1a1a18 6d6a60","an/nsa",0,s=>
+ A("left:0;top:300px;right:0;height:3px;background:var(--fg)")+A("left:600px;top:0;width:3px;height:600px;background:var(--fg)")+
+ A("left:340px;top:50px;width:520px;height:520px;border-radius:50%;border:6px solid var(--fg);background:conic-gradient(from 0deg,rgba(26,26,24,.22) 0 118deg,transparent 118deg)")+A("left:390px;top:100px;width:420px;height:420px;border-radius:50%;border:3px solid var(--fg)")+
+ A("left:340px;top:50px;width:520px;height:520px;display:flex;align-items:center;justify-content:center;font-family:var(--h);font-size:380px;line-height:1;color:var(--fg)","3")+
+ A("left:0;right:0;bottom:0;height:160px;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:0 60px",hh("유튜버, 큐 직전의 3초",760,72,"color:var(--bg)")+C("--ac:#d6d3c8;--on:#111;--fg:#d6d3c8"))+
+ MO("SMPTE LEADER · 예시","left:60px;top:60px;font-size:16px")+LG("right:60px;top:56px",38));
+
+S(3,"컬러바 테스트","000000 f4f4f0 f2c230 9a9a96","nsa/pm",0,s=>
+ A("left:0;top:0;right:0;height:450px;display:flex",["#c0c0c0","#c0c000","#00c0c0","#00c000","#c000c0","#c00000","#0000c0"].map(c=>`<i style="flex:1;background:${c}"></i>`).join(""))+
+ A("left:0;top:450px;right:0;height:50px;display:flex",["#0000c0","#111","#c000c0","#111","#00c0c0","#111","#c0c0c0"].map(c=>`<i style="flex:1;background:${c}"></i>`).join(""))+
+ A("left:0;top:500px;right:0;height:50px;display:flex","<i style='flex:5;background:#00214c'></i><i style='flex:5;background:#fff'></i><i style='flex:5;background:#32006a'></i><i style='flex:9;background:#111'></i>")+
+ A("left:60px;top:566px;width:760px",hh("유튜버 방송 전 점검,\n신호 정상",760,54,"line-height:1.1"))+MO("1kHz · 정상 · 예시","left:60px;top:704px;font-size:16px;color:var(--mu)")+
+ A("right:60px;top:586px",C("flex-direction:column"))+A("left:60px;top:30px;background:#000;padding:8px 18px;border-radius:4px",LG("position:static;display:block",30)));
+
+S(3,"컷 사인 분할","111111 f2efe8 e5322b a6a39c","bh/nsa",0,s=>{
+ const blk=A("left:0;top:0;width:1200px;height:750px;background:#1b1b1b;display:flex;align-items:center;justify-content:center;text-align:center",hh("유튜버 한 컷,\n여기서 끊습니다",1000,118,"line-height:1.1"));
+ return `<div class="ab" style="left:0;top:0;width:1200px;height:750px;clip-path:inset(0 0 50% 0);transform:translate(-26px,-12px)">${blk}</div><div class="ab" style="left:0;top:0;width:1200px;height:750px;clip-path:inset(50% 0 0 0);transform:translate(26px,12px)">${blk}</div>`+
+ A("left:0;top:362px;width:1200px;height:26px;background:var(--ac);clip-path:polygon(0 50%,3% 10%,6% 90%,9% 10%,12% 90%,15% 10%,18% 90%,21% 10%,24% 90%,27% 10%,30% 90%,33% 10%,36% 90%,39% 10%,42% 90%,45% 10%,48% 90%,51% 10%,54% 90%,57% 10%,60% 90%,63% 10%,66% 90%,69% 10%,72% 90%,75% 10%,78% 90%,81% 10%,84% 90%,87% 10%,90% 90%,93% 10%,96% 90%,100% 50%,100% 52%,0 52%)")+
+ MO("✕ CUT · SCENE 12","left:50px;top:40px;font-size:22px;color:var(--ac)")+LG("right:50px;top:36px",34)+A("left:50px;bottom:40px",SB("회원 병원 전용 협찬 포털","font-size:19px"))+A("right:50px;bottom:40px",C())});
+
+S(3,"비하인드 모니터 벽","0d0e10 e8ece9 e5322b 8b9490","nsa/pm",0,s=>{
+ const T=["#e5322b","#3be07a","#3be07a","#f2c230","#3be07a","#3be07a","#e5322b","#3be07a","#f2c230"];
+ return A("left:30px;top:30px;right:30px;bottom:30px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:10px",
+ `<div style="grid-area:1/2/3/5;border:4px solid #e5322b;background:#15171a;padding:34px 38px;display:flex;flex-direction:column;justify-content:center"><div class="mono" style="color:#e5322b;margin-bottom:12px">PGM · ON AIR</div>${hh("유튜버 현장,\n모니터 벽으로 봅니다",640,64)}<div style="margin-top:22px">${C()}</div></div>`+
+ T.map((c,i)=>`<div style="border:3px solid ${c};background:#1a1d20;position:relative;overflow:hidden"><div class="mono" style="padding:6px 10px;color:${c};font-size:12px">M${String(i+1).padStart(2,"0")} · ${["CAM A","CAM B","CAM C","PPL","INT","OUT","CAM D","BACK","LIVE"][i]}</div><i style="position:absolute;left:${20+i*7}%;top:46%;width:30%;height:34%;background:#2a2e32;border-radius:${i%2?"50%":"4px"}"></i></div>`).join(""))+LG("right:60px;top:20px;display:none",1)});
+
+S(3,"ON AIR 등","12100f f3ece0 e5322b 9a9186","an/nsa",0,s=>
+ A("left:150px;top:40px;width:18px;height:90px;background:#3a3633")+A("left:1032px;top:40px;width:18px;height:90px;background:#3a3633")+
+ A("left:150px;top:120px;width:900px;height:260px;background:#e5322b;border:12px solid #7a1410;border-radius:26px;box-shadow:0 0 90px rgba(229,50,43,.55);display:flex;align-items:center;justify-content:center;font-family:var(--h);font-size:200px;color:#fff3e4;letter-spacing:.06em;line-height:1","ON AIR")+
+ A("left:150px;top:430px;width:900px;text-align:center",hh("유튜버 촬영 중입니다",900,92)+SB("출입 시 조용히 · 승인 회원 병원 전용 포털","font-size:22px;margin-top:14px"))+
+ A("left:0;right:0;bottom:50px;display:flex;justify-content:center",C())+LG("left:50px;top:50px",34));
+
+S(3,"크로마키 트래킹 마커","1fa34a ffffff 0d5a28 d3f2bd","nsa/pm",0,s=>{
+ let m="";for(let r=0;r<4;r++)for(let c=0;c<8;c++){const x=70+c*150+(r%2)*40,y=50+r*160;m+=A(`left:${x}px;top:${y}px;width:36px;height:36px`,`<i style="position:absolute;left:16px;top:0;width:4px;height:36px;background:#f6f2a8"></i><i style="position:absolute;left:0;top:16px;width:36px;height:4px;background:#f6f2a8"></i>`)}
+ return A("left:0;top:640px;right:0;bottom:0;background:#178a3d")+A("left:0;top:640px;right:0;height:4px;background:#0f6f31")+m+
+ A("left:130px;top:210px;width:940px;background:#0d5a28;padding:40px 54px",MO("TRACKING · M01–M32 · 예시","position:static;color:#d3f2bd;margin-bottom:12px")+hh("유튜버 배경은\n나중에 채웁니다",830,84,"color:#fff")+A("right:54px;bottom:40px;position:absolute",""))+
+ A("left:130px;top:568px",C())+LG("left:130px;top:16px;display:none",1)+LG("right:60px;top:60px;display:none",1)});
+
+S(3,"슬로모션 연속 프레임","14151a f2efe6 f2c230 98978f","bb/nsa",0,s=>{
+ let f="";for(let i=0;i<6;i++){const y=130-Math.sin(i/5*Math.PI)*100;f+=`<div style="flex:1;background:#2a2c31;position:relative;overflow:hidden;border:2px solid #0a0a0a"><i style="position:absolute;left:${18+i*3}%;top:${y}px;width:64px;height:64px;border-radius:50%;background:#f2c230;opacity:${.35+i*.13}"></i><span class="mono" style="position:absolute;left:8px;bottom:6px;font-size:13px;color:#98978f">F${String(i*4+1).padStart(2,"0")}</span></div>`}
+ return A("left:50px;top:60px;width:1000px",hh("유튜버의 순간을\n천천히 봅니다",1000,100,"line-height:1.05"))+
+ A("left:50px;top:340px;right:50px;height:250px;background:#0a0a0a;padding:26px 0",`<div style="position:absolute;left:0;right:0;top:6px;height:14px;background:repeating-linear-gradient(90deg,#f2efe6 0 18px,transparent 18px 38px)"></div><div style="position:absolute;left:0;right:0;bottom:6px;height:14px;background:repeating-linear-gradient(90deg,#f2efe6 0 18px,transparent 18px 38px)"></div><div style="display:flex;gap:6px;height:100%">${f}</div>`)+
+ MO("SLOW · 1000fps · 예시","left:50px;top:610px;font-size:16px;color:var(--mu)")+A("left:50px;bottom:40px",C())+LG("right:50px;bottom:48px",36)});
+
+S(3,"스포트라이트 원","070707 f4f1e8 fff2c8 a6a398","cg/nsa",0,s=>
+ A("left:340px;top:0;width:520px;height:600px;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);background:rgba(255,242,200,.13)")+
+ A("left:230px;top:500px;width:740px;height:160px;border-radius:50%;background:rgba(255,242,200,.9)")+
+ A("left:230px;top:200px;width:740px;text-align:center",hh("유튜버 한 사람에게\n빛을 모읍니다",740,70,"line-height:1.2"))+
+ A("left:0;right:0;top:560px;text-align:center;color:#111;font-family:var(--m);font-size:15px;letter-spacing:.16em","승인 회원 병원 전용 · 협찬 포털")+
+ LG("left:50px;top:50px",34)+A("right:50px;top:46px",C())+A("left:540px;top:610px;width:120px;height:0",""));
+
+/* ===== 4 뷰파인더 · REC 파생 ===== */
+S(4,"SLR 스플릿 프리즘","0a0a0a f1eee4 ffb23e a9a69c","nsa/pm",0,s=>
+ A("left:90px;top:50px;right:90px;bottom:110px;background:#3a3c3e;border:6px solid #1c1c1c;border-radius:26px")+PH("카메라 화면 · 스틸 자리","left:90px;top:50px;right:90px;bottom:110px;background:#34373a;border-radius:22px;align-items:flex-start;justify-content:flex-end;padding:20px 30px")+
+ A("left:490px;top:215px;width:220px;height:220px;border-radius:50%;border:3px solid #f1eee4",`<div style="position:absolute;left:0;top:0;width:100%;height:50%;overflow:hidden;border-radius:110px 110px 0 0;background:rgba(255,255,255,.08)"></div><div style="position:absolute;left:0;top:50%;width:100%;height:2px;background:#f1eee4;transform:rotate(-8deg)"></div><div style="position:absolute;left:-18px;right:-18px;top:40%;height:20%;border:2px solid #f1eee4;border-radius:50%;opacity:.7"></div>`)+
+ A("right:120px;top:140px;width:12px;height:300px;background:repeating-linear-gradient(0deg,#f1eee4 0 3px,transparent 3px 30px)")+A("right:116px;top:278px;width:24px;height:24px;background:#ffb23e;border-radius:50%")+MO("+","right:150px;top:112px;font-size:22px")+MO("−","right:150px;top:432px;font-size:22px")+
+ A("left:120px;top:80px;width:620px;color:#fff",hh("유튜버가 보는\n병원의 한 컷",600,70,"color:#fff;text-shadow:0 2px 10px #000"))+
+ A("left:90px;right:90px;bottom:30px;display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:22px;color:#ffb23e",`<span>1/125</span><span>F2.8</span><span>ISO 400</span><span>[ 24 ]</span>${C("transform:scale(.8);transform-origin:100% 50%")}`)+LG("left:120px;top:260px;color:#fff;display:none",1));
+
+S(4,"캠코더 LCD 90s","2e2f2c ece9dc ffb02e a8a69a","pm/pm",0,s=>
+ A("left:90px;top:30px;right:90px;bottom:30px;background:#575953;border-radius:30px;border:6px solid #1f201d")+
+ A("left:150px;top:80px;right:150px;bottom:150px;background:#102016;border:8px solid #1f201d;border-radius:10px;overflow:hidden;color:#b6ffc5;font-family:var(--m)",
+ `<div style="position:absolute;left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px)"></div><div style="position:absolute;left:22px;top:18px;font-size:24px">▶ PLAY</div><div style="position:absolute;right:22px;top:18px;font-size:22px">SP · ▮▮▮</div><div style="position:absolute;left:34px;top:110px;width:780px;color:#e9ffee">${hh("유튜버 협찬 현장\n그날의 기록",780,84,"color:#e9ffee;text-shadow:0 0 8px rgba(120,255,160,.6)")}<div style="font-size:20px;margin-top:14px;color:#b6ffc5">승인 회원 병원 전용 포털</div></div><div style="position:absolute;right:26px;bottom:20px;font-size:26px;color:#ffb02e">2026. 12. 21 · 예시</div><div style="position:absolute;left:26px;bottom:20px;font-size:20px">00:12:38</div>`)+
+ A("left:150px;bottom:48px",C())+LG("right:150px;bottom:56px;color:#ece9dc",34));
+
+S(4,"세로 숏폼 촬영 화면","1d1f22 f4f2ec ff3b30 a2a49f","it/pm",0,s=>
+ A("left:70px;top:40px;width:400px;height:670px;background:#101113;border:6px solid #3a3d40;border-radius:36px;overflow:hidden",`<div class="ph" style="position:absolute;left:0;top:0;right:0;bottom:0;border-radius:0;background:#2a2d31;align-items:center;justify-content:center;font-size:15px">세로 촬영 · 스틸 자리</div>${CRN(20,36,4)}<div class="mono" style="position:absolute;left:36px;top:34px;color:#fff;font-size:15px;display:flex;gap:8px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:var(--ac);display:block"></i>REC 00:18</div><div class="mono" style="position:absolute;right:36px;top:34px;color:#fff;font-size:14px">9:16 · 30p</div><div style="position:absolute;left:30px;right:30px;bottom:96px;background:rgba(10,10,10,.82);padding:14px 18px;color:#fff;font-size:20px;font-weight:700;line-height:1.35">유튜버 숏폼 현장</div><div style="position:absolute;left:50%;bottom:24px;margin-left:-30px;width:60px;height:60px;border-radius:50%;border:4px solid #fff"><i style="position:absolute;left:8px;top:8px;right:8px;bottom:8px;border-radius:50%;background:var(--ac)"></i></div>`)+
+ A("left:560px;top:150px;width:580px",MO("VERTICAL · SHORT FORM","position:static;color:var(--ac);margin-bottom:18px;font-size:18px")+hh("유튜버 숏폼,\n세로로 담습니다",580,78,"line-height:1.12")+SB("섭외부터 업로드까지, 승인 회원 병원 전용 협찬 포털","font-size:22px;margin:22px 0 32px")+C())+LG("left:560px;top:60px",38));
+
+S(4,"얼굴 인식 박스 HUD","16181a f1f3ef 6dff9a a9aca6","nsa/pm",0,s=>
+ PH("카메라 화면 · 상담실 스틸 자리","left:0;top:0;width:1200px;height:750px;background:#2d3033")+
+ A("left:560px;top:140px;width:260px;height:300px;border:3px solid #6dff9a;border-radius:10px",`<div class="mono" style="position:absolute;left:-3px;top:-34px;background:#6dff9a;color:#111;padding:3px 10px;font-size:15px;white-space:nowrap">TRACKING · 유튜버</div>`)+
+ A("left:900px;top:220px;width:150px;height:170px;border:2px dashed #fff;border-radius:8px;opacity:.7",`<div class="mono" style="position:absolute;left:0;top:-28px;color:#fff;font-size:13px;white-space:nowrap">GUEST · 대기</div>`)+
+ A("left:0;right:0;top:362px;height:2px;background:rgba(255,255,255,.4)")+A("left:560px;top:352px;width:80px;height:2px;background:#6dff9a;display:none")+
+ MO("AF · FACE · ON","right:60px;top:50px;color:#6dff9a;font-size:20px")+MO("LEVEL 0.0°","left:60px;top:50px;color:#fff;font-size:20px")+
+ A("left:60px;top:90px;width:430px;color:#fff",hh("유튜버를\n놓치지 않는\n추적 초점",430,72,"color:#fff;line-height:1.12;text-shadow:0 2px 10px #000"))+
+ A("left:60px;bottom:60px;right:60px;display:flex;justify-content:space-between;align-items:flex-end",SB("승인 회원 병원 전용 · 협찬 섭외 포털","color:#d2d4d0;font-size:21px")+C())+LG("left:0;right:0;top:56px;text-align:center;color:#fff",26));
+
+S(4,"디렉터스 뷰파인더 원형","e9e4d6 1a1916 d2402a 77725f","bm/nsa",0,s=>
+ A("left:50px;top:55px;width:640px;height:640px;border-radius:50%;background:#1a1916;border:14px solid #3a3733")+
+ A("left:90px;top:95px;width:560px;height:560px;border-radius:50%;overflow:hidden;background:#4a4d50",`<div class="ph" style="position:absolute;left:0;top:0;right:0;bottom:0;background:#4a4d50;align-items:flex-start;justify-content:center;padding-top:60px;color:#d6d6d0">장면 스틸 자리</div><div style="position:absolute;left:0;right:0;top:279px;height:2px;background:#fff;opacity:.7"></div><div style="position:absolute;left:279px;top:0;bottom:0;width:2px;background:#fff;opacity:.7"></div><div style="position:absolute;left:150px;top:150px;right:150px;bottom:150px;border:2px solid #fff;opacity:.6"></div><div class="mono" style="position:absolute;left:0;right:0;bottom:40px;text-align:center;color:#fff;font-size:16px;display:flex;gap:10px;justify-content:center;align-items:center"><i style="width:14px;height:14px;border-radius:50%;background:#d2402a;display:block"></i>REC</div>`)+
+ A("left:750px;top:170px;width:400px",hh("유튜버를\n둥근 렌즈로\n들여다봅니다",400,52,"line-height:1.2")+SB("감독의 뷰파인더로 본 협찬 현장","font-size:20px;margin:20px 0 28px")+C("flex-direction:column;align-items:flex-start"))+LG("left:750px;top:80px",36));
+
+S(4,"데이라이트 REC 종이","f2eee3 14130f 14130f 6f6b5f","nsk/pm",0,s=>
+ PH("카메라 화면 · 자연광 스틸 자리","left:0;top:0;width:1200px;height:750px;background:#e4ddc9;color:#8a8470;align-items:center;justify-content:center")+
+ A("left:40px;top:40px;right:40px;bottom:40px;border:2px solid #14130f")+CRN(40,60,6,"#14130f")+
+ A("left:68px;top:62px;display:flex;gap:14px;align-items:center;font-family:var(--m);font-size:20px",`<i style="width:18px;height:18px;border-radius:50%;background:#d2402a;display:block"></i>REC <span style="margin-left:16px">00:03:21:18</span>`)+MO("DAYLIGHT · 5600K","right:70px;top:66px;font-size:18px")+
+ A("left:110px;top:150px;width:900px",hh("유튜버,\n자연광에서 만나는\n병원 이야기",900,80,"line-height:1.1;letter-spacing:-.02em"))+
+ A("left:110px;bottom:80px;width:900px;display:flex;align-items:center;gap:30px",C()+`<span class="mono" style="color:var(--mu)">승인 회원 전용 협찬 포털</span>`)+LG("right:70px;bottom:70px",34));
+
+S(4,"4분할 모니터 REC","111214 eef0ee 3be07a 9ea39f","pm/pm",0,s=>{
+ const q=[["CAM 01","left:0;top:0","#e5322b"],["CAM 02","right:0;top:0","#3be07a"],["CAM 03","left:0;bottom:0","#3be07a"],["CAM 04","right:0;bottom:0","#f2c230"]];
+ return q.map((x,i)=>A(`${x[1]};width:596px;height:371px;background:#25282b`,CRN(18,30,3,x[2])+`<div class="mono" style="position:absolute;left:42px;top:34px;color:#fff;font-size:16px;display:flex;gap:8px;align-items:center"><i style="width:12px;height:12px;border-radius:50%;background:${x[2]};display:block"></i>${x[0]} · REC</div><div class="mono" style="position:absolute;right:40px;bottom:34px;color:#8b9094;font-size:13px">00:0${i}:2${i}:11</div><i style="position:absolute;left:${28+i*8}%;top:42%;width:26%;height:36%;background:#31353a;border-radius:${i%2?"50%":"4px"}"></i>`)).join("")+
+ A("left:260px;top:240px;width:680px;background:rgba(8,9,10,.92);padding:34px 40px;border:3px solid #eef0ee",hh("유튜버 현장을\n네 방향에서 기록",600,66,"color:#eef0ee")+SB("승인 회원 병원 전용 협찬 포털","font-size:20px;margin:12px 0 22px;color:#9ea39f")+C())+LG("left:0;right:0;top:12px;text-align:center;display:none",1)});
+
+/* ===== 5 스플릿 롤 + 미리보기 파생 ===== */
+S(5,"롤 좌 · 미리보기 우 크림","f2ebd9 231c12 9a3a2a 7d725c","cg/gb4",0,s=>
+ RO("left:60px;top:0;bottom:0;width:520px;overflow:hidden;"+FADE,22,"center")+
+ PH("다음 영상 미리보기 · 자리","left:660px;top:60px;width:480px;height:270px;background:#ddd2b8")+
+ A("left:660px;top:352px;width:480px",`<div class="mono" style="color:var(--ac)">NEXT · 00:07</div>${hh("유튜버\n캐스팅 안내",480,68,"margin-top:10px")}${SB("가입 신청 후 승인되면 열람","font-size:18px;margin:12px 0 20px")}${C()}`)+LG("left:660px;top:700px;display:none",1));
+
+S(5,"상하 분할 와이드 + 3단 롤","0b0b0c f0ece2 e8b030 9a968c","bb/nsa",0,s=>
+ PH("다음 영상 미리보기 · 2.39:1 자리","left:0;top:0;right:0;height:380px;background:#1f2023;align-items:center;justify-content:center")+
+ A("left:60px;top:50px;width:760px",MO("NEXT · 00:07","position:static;color:var(--ac);margin-bottom:10px")+hh("유튜버 캐스팅,\n다음 영상에서",760,84,"line-height:1.05"))+
+ A("left:0;right:0;top:380px;height:6px;background:var(--ac)")+
+ A("left:60px;right:60px;top:420px;display:flex;gap:40px;text-align:center;font-size:19px;line-height:1.9",[RL.slice(0,2),RL.slice(2,4),RL.slice(4,6)].map(g=>`<div style="flex:1">${g.map(x=>`<div><span style="color:var(--mu);font-size:14px">${x[0]}</span><br>${x[1]}</div>`).join("")}</div>`).join(""))+
+ A("left:60px;bottom:40px;right:60px;display:flex;justify-content:space-between;align-items:center",SB("가입 신청 후 승인되면 열람 · 회원 병원 전용","font-size:19px")+C()));
+
+S(5,"롤 + 세로 숏폼 미리보기","2a1d12 f3e6cc e0a03a b09a76","nm/ns4",0,s=>
+ A("left:60px;top:70px;width:640px",hh("유튜버 크레딧,\n숏폼으로 이어집니다",640,66,"line-height:1.12"))+
+ RO("left:60px;top:240px;width:640px;height:480px;overflow:hidden;"+FADE,22,"left")+
+ PH("세로 미리보기 · 자리","left:790px;top:50px;width:340px;height:604px;background:#3a2a1b;border:4px solid #f3e6cc;border-radius:20px;justify-content:center;align-items:center")+
+ MO("NEXT · 9:16","left:790px;top:668px;font-size:15px;color:var(--ac)")+A("left:870px;bottom:24px;display:none",C())+A("left:60px;bottom:26px",C("transform:scale(.8);transform-origin:0 100%"))+LG("left:790px;top:12px;display:none",1));
+
+S(5,"사선 분할","f4f1ea 17181c d2402a 71726f","it/ns4",0,s=>
+ A("left:0;top:0;width:1200px;height:750px;background:#dedad0;clip-path:polygon(0 0,62% 0,42% 100%,0 100%)")+
+ PH("다음 영상 미리보기 · 자리","left:60px;top:70px;width:460px;height:260px;background:#bdb8aa;clip-path:none")+
+ A("left:60px;top:352px;width:440px",MO("NEXT · 00:07","position:static;color:var(--ac);margin-bottom:8px")+hh("유튜버\n캐스팅 안내",440,64)+A("position:static;margin-top:22px",C()).replace("position:absolute","position:relative"))+
+ RO("left:760px;top:0;width:380px;bottom:0;overflow:hidden;"+FADE,20,"right")+LG("left:60px;top:26px;display:none",1)+A("left:620px;top:0;width:3px;height:900px;background:var(--fg);transform:rotate(16.5deg);transform-origin:0 0;display:none",""));
+
+S(5,"좌우 정렬 롤 + 정사각 미리보기","14100d f1e9db c9a45a 9d9484","dm/gb4",0,s=>
+ PH("다음 영상 · 1:1 자리","left:60px;top:60px;width:440px;height:440px;background:#2a231c;border:2px solid #c9a45a")+
+ A("left:60px;top:530px;width:520px",hh("유튜버 캐스팅,\n다음에서 이어집니다",520,46,"line-height:1.2")+A("position:static;margin-top:20px",C()).replace("position:absolute","position:relative"))+
+ A("left:640px;top:0;bottom:0;width:500px;overflow:hidden;font-size:21px;line-height:2.2;"+FADE,`<div style="padding-top:70px;display:flex;flex-direction:column">${RL.concat([["음악","저작권 확인 완료 (예시)"],["협찬","PPL 파트너"]]).map(x=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line)"><span style="color:var(--mu);font-size:16px">${x[0]}</span><span>${x[1]}</span></div>`).join("")}</div>`));
+
+S(5,"타자기 롤 + 스크럽 바","dcdad2 1a1a18 1a1a18 66655d","cp/cp4",0,s=>
+ A("left:60px;top:0;bottom:0;width:520px;overflow:hidden;font-family:var(--b);font-size:20px;line-height:2;"+FADE,`<div style="padding-top:80px">${RL.concat(RL).map(x=>`<div>${x[0]} ..... ${x[1]}</div>`).join("")}</div>`)+
+ PH("다음 영상 · 자리","left:660px;top:80px;width:480px;height:270px;background:#bbb9b0;border:3px solid var(--fg)")+
+ A("left:660px;top:368px;width:480px;height:8px;background:var(--line)","<i style='display:block;width:46%;height:100%;background:var(--fg)'></i>")+MO("00:07 남음","left:660px;top:386px;font-size:14px")+
+ A("left:660px;top:440px;width:480px",hh("유튜버 다음 화,\n곧 시작합니다",480,52,"line-height:1.2")+A("position:static;margin-top:22px",C()).replace("position:absolute","position:relative")));
+
+S(5,"롤 가운데 · 미리보기 양옆","0e1a17 e6efe9 e8d378 8aa399","os/ns4",0,s=>
+ PH("영상 A · 자리","left:40px;top:70px;width:340px;height:200px;background:#1b2f29")+PH("영상 B · 자리","left:820px;top:70px;width:340px;height:200px;background:#1b2f29")+
+ MO("NEXT 1","left:40px;top:284px;font-size:14px;color:var(--ac)")+MO("NEXT 2","left:820px;top:284px;font-size:14px;color:var(--ac)")+
+ RO("left:420px;top:0;width:360px;bottom:0;overflow:hidden;"+FADE,18,"center")+
+ A("left:40px;top:400px;width:340px",hh("유튜버 캐스팅\n안내 다음 화",340,48,"line-height:1.2"))+A("left:820px;top:410px;width:340px;display:flex;flex-direction:column;gap:16px",SB("가입 신청 후 승인되면 열람","font-size:17px")+C("flex-direction:column;align-items:flex-start")));
+
+/* ===== 6 FIN 단독 타이틀 파생 ===== */
+S(6,"거대 한 단어 유튜버","0d0d0d efe9dc e5532b 8a8478","bh/nsl",0,s=>
+ A("left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center",`<h1 class="h" style="font-size:340px;line-height:1">유튜버</h1>`)+
+ LG("left:50px;top:44px",26)+A("left:0;right:0;bottom:44px;display:flex;justify-content:center",C("transform:scale(.8)")));
+
+S(6,"명조 한 줄 흰 여백","fdfcf8 17171a 17171a 8c8a84","nsk4/nsl",0,s=>
+ A("left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center",hh("유튜버, 다음 장면에서.",1100,86,"letter-spacing:-.02em"))+
+ A("left:0;right:0;top:560px;display:flex;justify-content:center","<i style='display:block;width:60px;height:2px;background:var(--fg)'></i>")+
+ LG("left:50px;top:44px",26)+MO("회원 전용 · 협찬 · PPL","right:50px;top:50px;font-size:13px;color:var(--mu)")+A("left:0;right:0;bottom:44px;display:flex;justify-content:center",C("transform:scale(.8)")));
+
+S(6,"아이리스 아웃","050505 efe9da efe9da 8d887c","an/nsl",0,s=>
+ A("left:340px;top:95px;width:520px;height:520px;border-radius:50%;background:#efe9da;display:flex;align-items:center;justify-content:center;border:3px solid #efe9da",hh("유튜버",500,170,"color:#0d0d0d;letter-spacing:.02em"))+
+ MO("THE END · 예시","left:0;right:0;top:640px;text-align:center;font-size:16px;color:var(--mu)")+LG("left:50px;top:44px;color:#efe9da",26)+A("right:50px;bottom:40px",C("transform:scale(.8);transform-origin:100% 100%")));
+
+S(6,"세로쓰기 한 줄","efe7d6 1b1713 b8321f 7d7464","nsk/nsl",0,s=>
+ A("left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center",`<h1 class="h" style="writing-mode:vertical-rl;font-size:108px;line-height:1.25;letter-spacing:.04em;height:640px">유튜버는\n계속됩니다</h1>`.replace("\n","<br>"))+
+ A("left:90px;top:80px;width:84px;height:84px;border:5px solid var(--ac);color:var(--ac);display:flex;align-items:center;justify-content:center;font-family:var(--h);font-size:50px","끝")+
+ LG("right:60px;top:56px",26)+A("right:60px;bottom:50px",C("transform:scale(.85);transform-origin:100% 100%")));
+
+S(6,"CRT 녹색 터미널","06100a 8cff9e 8cff9e 3f8f55","pm/pm",0,s=>
+ A("left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center",`<h1 class="h" style="font-size:190px;line-height:1;text-shadow:0 0 22px rgba(140,255,158,.55)">&gt; 유튜버<span style="display:inline-block;width:.45em;height:.12em;background:var(--fg);margin-left:.1em"></span></h1>`)+
+ A("left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 2px,transparent 2px 4px);pointer-events:none")+
+ MO("END OF TAPE · 회원 전용 포털","left:50px;top:46px;font-size:18px;color:var(--mu)")+A("left:0;right:0;bottom:44px;display:flex;justify-content:center",C("transform:scale(.8);--on:#06100a")));
+
+S(6,"외곽선 글자","eeeae0 1a1a18 1a1a18 7c7a72","nsk/ns4",0,s=>
+ A("left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center",`<h1 class="h" style="font-size:340px;line-height:1;color:transparent;-webkit-text-stroke:3px var(--fg)">유튜버</h1>`)+
+ MO("다음 장면 · 예시","left:0;right:0;top:600px;text-align:center;font-size:15px;color:var(--mu)")+LG("left:50px;top:44px",26)+A("left:0;right:0;bottom:44px;display:flex;justify-content:center",C("transform:scale(.8)")));
+
+S(6,"주황 풀블리드 한 줄","e0442a f8eedd f8eedd f6d8c8","nsb/nsb",0,s=>
+ A("left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center",hh("다음 화면에서 만나요, 유튜버",1120,82,"letter-spacing:-.03em;color:#f8eedd"))+
+ LG("left:50px;top:44px;color:#f8eedd",26)+A("left:0;right:0;bottom:44px;display:flex;justify-content:center",C("transform:scale(.8)")));
+
+/* ===== 7 선버스트 석판 포스터 파생 ===== */
+S(7,"가로 중앙 광선 + 명판","e9d29a 1c2a44 d9462b 6a5a3a","af/nsa",0,s=>
+ A("left:0;top:0;right:0;bottom:0;background:"+RAYS("#e9d29a","#f3e2b6","50% 52%",6))+HT("left:0;top:0;right:0;bottom:0",.12)+
+ A("left:150px;top:150px;width:900px;height:420px;background:#f6e9c6;border:8px solid var(--fg);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center",`<div style="background:var(--fg);color:#f6e9c6;padding:6px 22px;font-family:var(--m);font-size:15px;letter-spacing:.2em">NOW SHOWING · 개봉 예정 (예시)</div>${hh("유튜버가\n온다",800,168,"margin-top:12px;line-height:1;text-shadow:7px 7px 0 var(--ac)")}`)+
+ A("left:0;right:0;bottom:60px;display:flex;justify-content:center",C())+LG("left:50px;top:40px",34));
+
+S(7,"세로 포스터 2도 인쇄","2b2118 f1e3bf e3a02f a58f66","af/nsa",0,s=>
+ A("left:330px;top:25px;width:540px;height:700px;background:"+RAYS("#f1e3bf","#e9cf93","50% 100%",6)+";border:6px solid var(--fg);text-align:center;padding:30px",`<div style="font-family:var(--m);font-size:14px;letter-spacing:.24em;color:#2b2118">VIBE PRESENTS · 예시</div>${hh("유튜버",480,190,"margin-top:26px;line-height:1;color:#2b2118;text-shadow:6px 6px 0 #e3a02f")}<div style="font-size:28px;margin-top:10px;color:#2b2118;font-family:var(--h)">협찬 포털, 지금 개봉</div><div style="position:absolute;left:30px;right:30px;bottom:26px;background:#2b2118;color:#f1e3bf;padding:12px">${BILL("출연 유튜버 (예시) · 특별 출연 인플루언서 · PPL 파트너 · 회원 병원 전용 열람",470,12)}</div>`)+HT("left:330px;top:25px;width:540px;height:700px",.12)+
+ LG("left:60px;top:60px",38)+A("left:60px;bottom:60px",C("flex-direction:column;align-items:flex-start"))+MO("회원 전용 · 협찬 · PPL","right:50px;top:340px;writing-mode:vertical-rl;font-size:16px;color:var(--mu)"));
+
+S(7,"일출 수평선 석판","1f4d57 f6e7c4 f08a24 9fc2c0","af/nsa",0,s=>
+ A("left:0;top:0;right:0;bottom:0;background:"+RAYS("#1f4d57","#276069","50% 66%",5))+
+ A("left:0;top:495px;right:0;bottom:0;background:repeating-linear-gradient(0deg,#173b43 0 14px,#1f4d57 14px 28px)")+
+ A("left:410px;top:315px;width:380px;height:380px;border-radius:50%;background:var(--ac);border:6px solid #f6e7c4;clip-path:inset(0 0 50% 0)")+HT("left:0;top:0;right:0;bottom:0",.14)+
+ A("left:0;right:0;top:50px;text-align:center",hh("유튜버의 아침,\n한 장면의 시작",1000,100,"line-height:1.06;text-shadow:5px 5px 0 #173b43"))+
+ A("left:0;right:0;bottom:48px;display:flex;justify-content:center",C("--on:#111"))+LG("left:50px;bottom:56px;color:#f6e7c4",32));
+
+S(7,"리본 배너 선버스트","efc94c 261c10 c8321f 6a4f14","bh/nsa",0,s=>
+ A("left:0;top:0;right:0;bottom:0;background:"+RAYS("#efc94c","#f6dc7a","50% 50%",6))+HT("left:0;top:0;right:0;bottom:0",.12)+
+ A("left:20px;top:300px;width:200px;height:190px;background:#8e2215;clip-path:polygon(0 0,100% 20%,100% 100%,0 100%,18% 50%)")+A("right:20px;top:300px;width:200px;height:190px;background:#8e2215;clip-path:polygon(0 20%,100% 0,82% 50%,100% 100%,0 100%)")+
+ A("left:130px;top:240px;width:940px;height:200px;background:#c8321f;border-top:6px solid #261c10;border-bottom:6px solid #261c10;display:flex;align-items:center;justify-content:center;color:#f8e9c4",hh("유튜버가 온다!",880,120,"color:#f8e9c4;letter-spacing:.02em;text-shadow:5px 5px 0 #261c10"))+
+ A("left:0;right:0;top:80px;text-align:center;font-family:var(--m);font-size:20px;letter-spacing:.3em","★ NOW SHOWING · 예시 ★")+
+ A("left:0;right:0;top:500px;text-align:center;font-size:24px;font-weight:700","협찬 · 인플루언서 · PPL · 회원 병원 전용 포털")+A("left:0;right:0;bottom:50px;display:flex;justify-content:center",C())+LG("left:50px;top:30px;display:none",1));
+
+S(7,"코너 광선 세로 타이포","c9852a 2a1608 2a1608 6b3d12","bh/nsa",0,s=>
+ A("left:0;top:0;right:0;bottom:0;background:"+RAYS("#c9852a","#d99a40","100% 100%",5))+HT("left:0;top:0;right:0;bottom:0",.18)+
+ A("left:70px;top:50px;width:700px",hh("유튜버\n협찬\n포털",700,190,"line-height:.98;text-shadow:6px 6px 0 #f1d79a"))+
+ A("left:70px;bottom:50px;display:flex;align-items:center;gap:34px",C())+LG("right:60px;top:50px",38)+
+ A("right:90px;bottom:90px;width:200px;height:200px;border-radius:50%;border:6px solid var(--fg);background:#f1d79a;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--h);font-size:34px;line-height:1.2;transform:rotate(-10deg)","회원\n전용".replace("\n","<br>"))+SB("승인된 병원만 입장 · 숫자는 예시","position:absolute;right:60px;top:140px;font-size:18px;width:280px;text-align:right"));
+
+S(7,"별 폭발 스타버스트","f4e3b8 1d1a14 d9362a 7a6a45","af/nsa",0,s=>{
+ const pt=(r1,r2,n)=>{let p=[];for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,r=i%2?r2:r1;p.push(`${(50+Math.cos(a)*r).toFixed(1)}% ${(50+Math.sin(a)*r).toFixed(1)}%`)}return `polygon(${p.join(",")})`};
+ return A("left:0;top:0;right:0;bottom:0;background:"+RAYS("#f4e3b8","#ecd596","50% 50%",4))+HT("left:0;top:0;right:0;bottom:0",.1)+
+ A("left:195px;top:-10px;width:810px;height:770px;background:#1d1a14;clip-path:"+pt(50,38,16))+A("left:210px;top:5px;width:780px;height:740px;background:#d9362a;clip-path:"+pt(50,39,16))+
+ A("left:210px;top:5px;width:780px;height:740px;display:flex;align-items:center;justify-content:center;text-align:center",hh("유튜버가\n나타났다!",560,126,"color:#f8e9c4;line-height:1.02;text-shadow:5px 5px 0 #1d1a14"))+
+ LG("left:50px;top:44px",34)+A("left:50px;bottom:60px",C("flex-direction:column"))+MO("예시 · 회원 전용","right:50px;bottom:60px;font-size:16px")});
+
+S(7,"메달리온 + 좌측 타이포","e7dcbf 2c3b2a c98a2c 76745c","af/nsa",0,s=>
+ A("left:610px;top:80px;width:560px;height:560px;border-radius:50%;border:8px solid var(--fg);background:"+RAYS("#c98a2c","#e9c872","50% 50%",6))+
+ A("left:740px;top:210px;width:300px;height:300px;border-radius:50%;background:#e7dcbf;border:6px solid var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--m);text-align:center;font-size:16px;line-height:1.7","NO. 예시<br><b style='font-family:var(--h);font-size:64px;line-height:1'>VIP</b>회원 전용")+HT("left:610px;top:80px;width:560px;height:560px;border-radius:50%",.14)+
+ A("left:60px;top:150px;width:520px",hh("유튜버\n상영 안내",520,130,"line-height:1.04;text-shadow:5px 5px 0 #e9c872")+SB("석판에 찍은 포스터처럼, 승인 회원에게만 열립니다.","font-size:21px;margin:24px 0 30px")+C())+LG("left:60px;top:60px",36));
+
+/* ===== 8 티켓 겹침 파생 ===== */
+S(8,"부채꼴 5장","e9e0cf 1b1b1b c8321f 6f695d","bh/pm4",0,s=>{
+ const cl=["#f2c230","#f4efe3","#c8321f","#f4efe3","#f2c230"],t=["섭외","촬영","심의","편집","업로드"];
+ return [-24,-12,0,12,24].map((d,i)=>TK(`left:90px;top:290px;width:720px;height:170px;transform-origin:30px 50%;transform:rotate(${d}deg)`,cl[i],i==2?"#f4efe3":"#1b1b1b",i==4?`<div class="mono" style="font-size:13px">ADMIT ONE · ${t[2]}</div><div class="h" style="font-size:60px">유튜버 객석 초대권</div>`:`<div class="mono" style="font-size:13px">ADMIT ONE · ${t[i]}</div><div class="h" style="font-size:44px">${t[i]}권</div>`,`NO.0${i+1}<br>예시`)).join("").replace(/$/,"")+
+ LG("left:880px;top:90px",38)+A("left:880px;top:200px;width:260px",SB("회원 병원 전용 협찬 포털","font-size:19px;margin-bottom:20px")+C("flex-direction:column;align-items:flex-start"))});
+
+S(8,"세로 입장권 3장","f1e6cf 1b1b1b d2402a 7a6e56","bh/pm4",0,s=>
+ [["#f2c230",-6,90],["#f4efe3",0,330],["#d2402a",6,570]].map((x,k)=>A(`left:${x[2]}px;top:50px;width:300px;height:640px;background:${x[0]};color:${k==2?"#f4efe3":"#1b1b1b"};--fg:${k==2?"#f4efe3":"#1b1b1b"};transform:rotate(${x[1]}deg);z-index:${k==1?3:1};border:3px solid #1b1b1b;display:flex;flex-direction:column;justify-content:space-between;padding:30px 24px`,
+ k==1?`<div class="mono" style="font-size:14px">ADMIT ONE · 예시</div>${hh("유튜버\n입장권",250,82,"line-height:1")}<div style="border-top:3px dashed currentColor;padding-top:18px" class="mono">NO.0002<br>회원 병원 전용<br>GATE 07</div>`:`<div class="mono" style="font-size:14px">ADMIT ONE</div><div class="h" style="font-size:40px">${["섭외","업로드"][k/2]}권</div><div style="border-top:3px dashed currentColor;padding-top:18px" class="mono">NO.000${k+1}<br>예시</div>`)).join("")+
+ LG("left:920px;top:80px",40)+A("left:920px;top:190px;width:230px",SB("승인된 병원만 입장할 수 있는 유튜버 협찬 포털","font-size:20px;margin-bottom:24px")+C("flex-direction:column;align-items:flex-start")));
+
+S(8,"탑승권 2장 바코드","dfe8dd 14281d d2402a 5f7266","nsa/pm",0,s=>
+ A("left:90px;top:70px;width:960px;height:270px;background:#f4efe3;border:3px solid var(--fg);transform:rotate(-3deg);padding:22px 36px","<div class='mono' style='color:var(--mu)'>BOARDING PASS · 예시</div>")+
+ A("left:150px;top:230px;width:980px;height:420px;background:#14281d;color:#f4efe3;--fg:#f4efe3;border:3px solid #14281d;display:flex;transform:rotate(1.5deg)",
+ `<div style="flex:1;padding:30px 40px;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between" class="mono"><span>FROM 섭외</span><span>→</span><span>TO 업로드</span></div>${hh("유튜버 탑승권",700,100,"color:#f4efe3")}<div style="display:flex;gap:44px" class="mono"><span>GATE 07</span><span>SEAT 12A</span><span>예시</span></div></div><div style="width:230px;border-left:3px dashed #f4efe3;padding:26px;position:relative;display:flex;flex-direction:column;justify-content:space-between"><div class="mono" style="font-size:14px">NO.0001</div><div style="height:160px;background:repeating-linear-gradient(90deg,#f4efe3 0 3px,transparent 3px 5px,#f4efe3 5px 6px,transparent 6px 10px,#f4efe3 10px 14px,transparent 14px 16px)"></div></div>`)+
+ LG("left:90px;bottom:30px",32)+A("left:150px;bottom:20px;display:none")+A("right:60px;bottom:30px",C("transform:scale(.85);transform-origin:100% 100%")));
+
+S(8,"롤 티켓 사선 띠","1d1b17 f4efe3 f2c230 9a948a","bh/pm",0,s=>{
+ const seg=(w,c,tc,inner)=>`<div style="flex:0 0 ${w}px;background:${c};color:${tc};border-right:4px dashed #1d1b17;display:flex;flex-direction:column;justify-content:center;padding:0 26px;position:relative">${inner}</div>`;
+ const small=(n)=>`<div class="mono" style="font-size:14px">ADMIT ONE</div><div class="h" style="font-size:44px">NO.${String(n).padStart(4,"0")}</div><div class="mono" style="font-size:14px">예시</div>`;
+ return A("left:-300px;top:120px;width:1900px;height:200px;transform:rotate(5deg);display:flex;opacity:.9",seg(300,"#f2c230","#1d1b17",small(1))+seg(300,"#f4efe3","#1d1b17",small(2))+seg(340,"#d2402a","#f4efe3",small(3))+seg(300,"#f2c230","#1d1b17",small(4))+seg(300,"#f4efe3","#1d1b17",small(5)))+
+ A("left:-300px;top:330px;width:1900px;height:260px;transform:rotate(-4deg);display:flex;border:4px solid #1d1b17",seg(340,"#f4efe3","#1d1b17",small(6))+seg(780,"#f2c230","#1d1b17",`<div class="mono" style="font-size:16px">ADMIT ONE · 회원 전용</div>${hh("유튜버 입장",700,128,"line-height:1")}`)+seg(340,"#f4efe3","#1d1b17",small(8))+seg(300,"#d2402a","#f4efe3",small(9)))+
+ A("left:60px;bottom:40px;right:60px;display:flex;justify-content:space-between;align-items:center",SB("승인 회원 병원 전용 협찬 포털","font-size:20px")+C())+LG("left:60px;top:30px;display:none",1)});
+
+S(8,"쿠폰북 층층","f6e7a8 1f1a12 d2402a 7d6f43","nsa/pm",0,s=>
+ [0,1,2,3,4].map(i=>A(`left:${110+(4-i)*0}px;top:${70+i*0}px;width:800px;height:470px;transform:translate(${(4-i)*14}px,${(4-i)*14}px);background:${["#d2402a","#f2c230","#d2402a","#f2c230","#fff8e1"][i]};border:3px solid var(--fg)`,"")).join("")+
+ A("left:110px;top:70px;width:800px;height:470px;background:#fff8e1;border:3px solid var(--fg);display:flex",`<div style="width:110px;border-right:3px dashed var(--fg);display:flex;align-items:center;justify-content:center"><div class="mono" style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:18px">SERIAL 0001 · 예시</div></div><div style="flex:1;padding:36px 44px;display:flex;flex-direction:column;justify-content:space-between"><div class="mono" style="color:var(--ac);font-size:18px">COUPON BOOK · 회원 전용</div>${hh("유튜버 협찬\n쿠폰북",640,112,"line-height:1.02;letter-spacing:-.02em")}<div style="border-top:3px dotted var(--fg);padding-top:14px;font-size:19px">섭외 · 촬영 · 업로드 쿠폰 5장 (예시)</div></div>`)+
+ LG("left:960px;top:70px;display:none",1)+A("left:960px;top:120px;width:200px",SB("승인 회원 병원 전용","font-size:18px;margin-bottom:20px")+C("flex-direction:column;align-items:flex-start;transform:scale(.8);transform-origin:0 0"))+LG("left:110px;bottom:60px",36));
+
+S(8,"블랙 골드 초대권","0f0e0c efe3c4 c9a24a 8d8266","bm/gb4",0,s=>
+ TK("left:90px;top:80px;width:900px;height:290px;transform:rotate(-3deg)","#c9a24a","#0f0e0c",`<div class="mono" style="font-size:14px;letter-spacing:.2em">VIP · ADMIT ONE</div><div class="h" style="font-size:54px">회원 병원 시사회</div>`,"NO.0001<br>예시")+
+ TK("left:150px;top:310px;width:960px;height:330px;transform:rotate(1.5deg)","#14120f","#c9a24a",`<div class="mono" style="font-size:14px;letter-spacing:.2em;color:#c9a24a">VIP · ADMIT ONE</div>${hh("유튜버 VIP 초대",760,100,"color:#c9a24a;margin-top:6px")}<div style="font-size:19px;margin-top:12px;color:#efe3c4">승인 회원 병원 전용 협찬 포털</div>`,"NO.0002<br>예시","border-color:#c9a24a")+
+ LG("left:90px;bottom:40px",34)+A("right:60px;bottom:30px",C("transform:scale(.85);transform-origin:100% 100%")));
+
+S(8,"좌석 배치도 + 티켓","dcd5c3 1c1b18 d2402a 76705f","pm/pm",0,s=>{
+ let g="";for(let r=0;r<8;r++){g+=`<div style="display:flex;gap:8px;align-items:center"><span style="width:20px;font-size:14px">${"ABCDEFGH"[r]}</span>`;for(let c=0;c<12;c++)g+=`<i style="display:block;width:30px;height:28px;border:2px solid #1c1b18;border-radius:6px 6px 2px 2px;background:${r==4&&c==6?"#d2402a":"transparent"}"></i>`;g+="</div>"}
+ return A("left:60px;top:70px;width:560px;display:flex;flex-direction:column;gap:9px",`<div class="mono" style="text-align:center;border-bottom:4px solid var(--fg);padding-bottom:6px;margin-bottom:10px">SCREEN · 예시</div>${g}`)+
+ TK("left:420px;top:210px;width:700px;height:210px;transform:rotate(4deg);box-shadow:8px 8px 0 #1c1b18","#f4efe3","#1c1b18",`<div class="mono" style="font-size:13px">ROW E · SEAT 07 · 예시</div><div class="h" style="font-size:56px;line-height:1.1">유튜버 지정석</div>`,"NO.0005")+
+ A("left:430px;top:500px;width:700px",SB("승인 회원 병원 전용 · 유튜버 협찬 포털","font-size:19px;margin-bottom:20px;font-family:var(--b)")+C())+LG("left:1010px;top:80px",38)});
+
+/* ===== build ===== */
+const SPECS=[];const cnt={};const PIN=["R2-1-2","R2-2-4","R2-2-6","R2-4-5","R2-7-4"];
+R.forEach(r=>{cnt[r.cat]=(cnt[r.cat]||0)+1;const n=cnt[r.cat];const[bg,fg,ac,mu]=r.pal;SPECS.push({id:r.cat==0?PIN[n-1]:`R3 ${r.cat}-${n}`,cat:r.cat,n,name:r.name,bg:"#"+bg,fg:"#"+fg,ac:"#"+ac,mu:"#"+mu,on:cr(ac,"ffffff")>cr(ac,"111111")?"#fff":"#111",h:r.h,b:r.b,r:r.r,fn:r.fn})});
+const GR=[
+{n:"먼저 추린 6개",d:"앞서 함께 추린 시안입니다.",f:s=>s.cat==0||s.id=="R3 2-2"},
+{n:"카메라의 눈",d:"카메라 화면의 표시와 눈금을 화면 디자인으로 옮긴 시안",f:s=>s.cat==1},
+{n:"현장의 물건",d:"촬영 현장의 도구(칠판, 디렉터 체어, 라벨 테이프 등)를 모티브로 한 시안",f:s=>s.cat==2&&s.id!="R3 2-2"},
+{n:"촬영 순간의 연출",d:"카운트다운, 컬러바, ON AIR 등 촬영 순간의 장면을 담은 시안",f:s=>s.cat==3},
+{n:"선버스트 포스터",d:"방사형 광선과 인쇄 질감으로 만든 레트로 포스터 느낌의 시안",f:s=>s.cat==7},
+{n:"티켓",d:"겹쳐진 입장권, 절취선, 일련번호로 만든 시안",f:s=>s.cat==8}];
+GR.forEach(g=>g.l=SPECS.filter(g.f));
+const DISP=[].concat(...GR.map(g=>g.l));
+const $=q=>document.querySelector(q);
+const byId=Object.fromEntries(DISP.map(s=>[s.id,s]));
+const norm=t=>String(t).trim().toUpperCase().replace(/\s+/g,"-");
+const byCode=Object.fromEntries(DISP.map(s=>[norm(s.id),s.id]));
+const fav=new Set();let onlyFav=false,cur=null,imported=null,view=false;
+const KEY="vibe-landing-pick-v1";
+function save(){if(view)return;try{localStorage.setItem(KEY,JSON.stringify({f:[...fav],n:$("#nm").value,o:$("#op").value}))}catch(_){}}
+function restore(){try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j){(j.f||[]).forEach(i=>{if(byId[i])fav.add(i)});$("#nm").value=j.n||"";$("#op").value=j.o||""}}catch(_){}}
+function mk(s){const d=document.createElement("div");d.className="st";d.style.cssText=`--bg:${s.bg};--fg:${s.fg};--ac:${s.ac};--mu:${s.mu};--on:${s.on};--h:${s.h[0]};--hw:${s.h[1]};--b:${s.b[0]};--bw:${s.b[1]};--r:${s.r}px`;d.innerHTML=s.fn(s);return d}
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#wall").innerHTML=GR.map((g,i)=>`<section data-g="${i}"><div class="sh"><b>${g.n}</b><small>${g.d}</small><span class="cn" data-cn="${i}"></span></div><div class="grid">${g.l.map(s=>`<article class="card" data-card="${esc(s.id)}"><div class="th" data-open="${esc(s.id)}" role="button" tabindex="0" aria-label="${esc(s.id+" "+s.name)} 크게 보기"></div><div class="cm"><span><b>${esc(s.id)}</b> ${esc(s.name)}</span><button class="fav" data-fav="${esc(s.id)}" aria-pressed="false">찜</button></div></article>`).join("")}</div></section>`).join("");
+document.querySelectorAll(".th").forEach(t=>t.appendChild(mk(byId[t.dataset.open])));
+const ro=new ResizeObserver(es=>es.forEach(e=>{const w=e.contentRect.width;if(w)e.target.firstChild.style.transform=`scale(${w/1200})`}));
+document.querySelectorAll(".th").forEach(t=>ro.observe(t));
+const dv=$("#dv"),dlg=$("#dlg");
+new ResizeObserver(es=>{const w=es[0].contentRect.width;if(dv.firstChild&&w)dv.firstChild.style.transform=`scale(${w/1200})`}).observe(dv);
+const favList=()=>DISP.filter(s=>fav.has(s.id));
+function text(){
+ const l=favList(),nm=$("#nm").value.trim().replace(/\s+/g," "),op=$("#op").value.trim().replace(/\s+/g," ");
+ return `[vibe 랜딩 시안 선택]\n이름: ${nm||"(미입력)"}\n찜(${l.length}개): ${l.length?l.map(s=>s.id+" "+s.name).join(", "):"없음"}\n의견: ${op||"(미입력)"}\n코드: VIBE1:${l.map(s=>norm(s.id)).join(",")}`}
+const favLabel=o=>o?"찜함 ✓":"찜";
+function paint(){
+ $("#res").value=text();
+ document.querySelectorAll("[data-fav]").forEach(b=>{const o=fav.has(b.dataset.fav);b.setAttribute("aria-pressed",o);b.textContent=favLabel(o)});
+ let shown=0;
+ document.querySelectorAll(".card").forEach(c=>{const o=fav.has(c.dataset.card);c.classList.toggle("on",o);const h=onlyFav&&!o;c.hidden=h;if(!h)shown++});
+ GR.forEach((g,i)=>{const n=g.l.filter(s=>fav.has(s.id)).length;document.querySelector(`[data-cn="${i}"]`).textContent=`이 묶음에서 찜 ${n}개`;document.querySelector(`section[data-g="${i}"]`).hidden=onlyFav&&n==0});
+ $("#only").setAttribute("aria-pressed",onlyFav);
+ $("#empty").classList.toggle("on",onlyFav&&shown==0);
+ $("#bn").textContent=`찜 ${fav.size}개`;
+ ["#cp","#cp2"].forEach(q=>$(q).disabled=!fav.size);$("#cph").textContent=fav.size?"":"하나 이상 찜해 주세요";
+ $("#tot").textContent=`전체 ${DISP.length}개 중 찜 ${fav.size}개`;
+ if(cur){const o=fav.has(cur);$("#dfv").setAttribute("aria-pressed",o);$("#dfv").textContent=favLabel(o)}
+}
+function show(id){cur=id;const s=byId[id];$("#dt").textContent=`${id} ${s.name}`;dv.innerHTML="";dv.appendChild(mk(s));if(dv.clientWidth)dv.firstChild.style.transform=`scale(${dv.clientWidth/1200})`;paint()}
+function open(id){if(!dlg.open)dlg.showModal();show(id)}
+function step(d){const v=DISP.filter(s=>s.id==cur||!onlyFav||fav.has(s.id));const i=v.findIndex(s=>s.id==cur);if(i<0||!v.length)return;show(v[(i+d+v.length)%v.length].id)}
+function toggle(id){hideDone();fav.has(id)?fav.delete(id):fav.add(id);save()}
+function say(t,fail){["#cpm","#bm"].forEach(q=>{$(q).textContent=t});$("#bm").classList.toggle("on",!!t)}
+let mt=0;
+async function copy(){
+ const r=$("#res");r.value=text();
+ if(!fav.size){say("먼저 마음에 드는 시안에 찜을 눌러 주세요.");return}
+ let ok=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(r.value);ok=true}}catch(_){}
+ if(!ok){try{r.removeAttribute("readonly");r.select();r.setSelectionRange(0,r.value.length);ok=!!(document.execCommand&&document.execCommand("copy"));r.setAttribute("readonly","")}catch(_){r.setAttribute("readonly","")}}
+ if(ok)say("복사됐습니다. 메신저에 붙여넣어 보내 주세요.");
+ else{r.select();r.setSelectionRange(0,r.value.length);$("#resbox").scrollIntoView({block:"center"});say("자동 복사가 되지 않았습니다. 선택된 글자를 길게 눌러 복사해 주세요.")}
+ clearTimeout(mt);if(ok)mt=setTimeout(()=>say(""),6000)}
+const b64e=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let t="";b.forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+function b64d(x){try{x=x.replace(/-/g,"+").replace(/_/g,"/");while(x.length%4)x+="=";const t=atob(x),b=Uint8Array.from(t,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(b));if(!o||o.v!==1||!Array.isArray(o.p))return null;return{n:typeof o.n==="string"?o.n.slice(0,40):"",o:typeof o.o==="string"?o.o.slice(0,300):"",p:o.p.slice(0,500)}}catch(_){return null}}
+const fromLink=t=>{const m=String(t).match(/#r=([A-Za-z0-9_-]+)/);return m?b64d(m[1]):null};
+const mkLink=()=>{const nm=$("#nm").value.trim().replace(/\s+/g," ").slice(0,40),op=$("#op").value.trim().replace(/\s+/g," ").slice(0,300);
+ return{nm,op,url:location.origin+location.pathname+"#r="+b64e({v:1,n:nm,o:op,p:favList().map(s=>s.id)})}};
+let lastSent="";
+function hideDone(){$("#done").classList.remove("on")}
+async function finish(){
+ if(!fav.size){$("#cph").textContent="하나 이상 찜해 주세요";return}
+ $("#res").value=text();
+ const k=mkLink(),l=favList();$("#lnk").value=k.url;$("#lmsg").textContent="";
+ let msg="";
+ if(FORM.action){
+  msg="선택이 전달됐습니다. 아래 링크도 함께 보내 주시면 확실합니다.";
+  const picks=l.map(s=>s.id+" "+s.name).join(", "),key=JSON.stringify([k.nm,picks,k.op,k.url]);
+  if(key!==lastSent){lastSent=key;
+   const b=new URLSearchParams();if(FORM.name)b.set(FORM.name,k.nm);if(FORM.picks)b.set(FORM.picks,picks);if(FORM.opinion)b.set(FORM.opinion,k.op);if(FORM.link)b.set(FORM.link,k.url);
+   try{await fetch(FORM.action,{method:"POST",mode:"no-cors",body:b})}catch(_){}}
+ }
+ $("#dmsg").textContent=msg;$("#dmsg").hidden=!msg;
+ $("#sh").hidden=!navigator.share;
+ $("#done").classList.add("on");$("#done").scrollIntoView({block:"center"})}
+async function copyLink(){
+ const i=$("#lnk");let ok=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(i.value);ok=true}}catch(_){}
+ if(!ok){try{i.select();i.setSelectionRange(0,i.value.length);ok=!!document.execCommand("copy")}catch(_){}}
+ $("#lmsg").textContent=ok?"링크가 복사됐습니다.":"자동 복사가 되지 않았습니다. 선택된 링크를 길게 눌러 복사해 주세요."}
+async function share(){try{await navigator.share({title:"vibe 랜딩 시안 선택",text:"제가 고른 시안입니다.",url:$("#lnk").value})}catch(_){}}
+function parseCodes(t){
+ let m=t.match(/VIBE1:([^\n\r]*)/i),toks;
+ if(m)toks=m[1].split(",").map(x=>x.trim()).filter(Boolean);
+ else{const l=t.match(/^\s*코드\s*:\s*(.*)$/m);toks=l?l[1].replace(/^VIBE\d*:/i,"").split(",").map(x=>x.trim()).filter(Boolean):(t.match(/R\d[\s-]\d+-\d+|R\d-\d-\d/gi)||[])}
+ return toks}
+function load(){
+ const t=$("#imptxt").value;if(!t.trim()){$("#lm").textContent="붙여넣은 내용이 없습니다.";return}
+ const dl=fromLink(t);const toks=dl?dl.p.map(String):parseCodes(t);let ok=[],bad=0;
+ toks.forEach(k=>{const id=byCode[norm(k)];if(id){if(!ok.includes(id))ok.push(id)}else bad++});
+ if(!ok.length){$("#lm").textContent=toks.length?`읽을 수 있는 시안이 없습니다. (읽지 못한 번호 ${bad}개)`:"코드를 찾지 못했습니다. 받은 글 전체를 붙여넣어 주세요.";return}
+ fav.clear();ok.forEach(i=>fav.add(i));save();
+ const nm=dl?dl.n:(t.match(/^\s*이름\s*:\s*(.*)$/m)||[])[1];const nn=nm&&nm.trim()&&nm.trim()!=="(미입력)"?nm.trim():"";
+ const op=dl?dl.o:(t.match(/^\s*의견\s*:\s*(.*)$/m)||[])[1];const oo=op&&op.trim()&&op.trim()!=="(미입력)"?op.trim():"";
+ $("#imp").innerHTML=`<b>${nn?esc(nn)+"님의 선택":"받은 선택"} ${ok.length}개</b>${oo?`<span>의견: ${esc(oo)}</span>`:""}${bad?`<span> (읽지 못한 번호 ${bad}개는 제외했습니다)</span>`:""}`;
+ $("#imp").classList.add("on");onlyFav=true;
+ $("#lm").textContent=bad?`${ok.length}개를 불러왔습니다. 읽지 못한 번호 ${bad}개.`:`${ok.length}개를 불러왔습니다.`;
+ paint();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-fav],[data-open],#dfv,#dx,#dp,#dn,#cp,#cp2,#cpt,#cl,#sh,#only,#load");if(!t)return;
+ if(t.dataset.fav)toggle(t.dataset.fav);
+ else if(t.dataset.open){open(t.dataset.open);return}
+ else if(t.id==="dfv")toggle(cur);
+ else if(t.id==="dx"){dlg.close();return}
+ else if(t.id==="dp"){step(-1);return}
+ else if(t.id==="dn"){step(1);return}
+ else if(t.id==="cp"||t.id==="cp2"){finish();return}
+ else if(t.id==="cpt"){copy();return}
+ else if(t.id==="cl"){copyLink();return}
+ else if(t.id==="sh"){share();return}
+ else if(t.id==="only")onlyFav=!onlyFav;
+ else if(t.id==="load"){load();return}
+ paint()});
+document.addEventListener("keydown",e=>{
+ if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.open){e.preventDefault();open(e.target.dataset.open)}
+ else if(dlg.open&&e.key==="ArrowLeft")step(-1);else if(dlg.open&&e.key==="ArrowRight")step(1)});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>{cur=null});
+["#nm","#op"].forEach(q=>$(q).addEventListener("input",()=>{hideDone();save();paint()}));
+function band(d){
+ const b=$("#band");b.textContent="";
+ const h=document.createElement("b");h.textContent=`${d.n?d.n+"님의 선택":"받은 선택"} ${d.ok.length}개`;b.appendChild(h);
+ if(d.o){const o=document.createElement("span");o.textContent="의견: "+d.o;b.appendChild(o)}
+ if(d.bad){const o=document.createElement("span");o.textContent=`일부 선택을 읽지 못했습니다(${d.bad}개)`;b.appendChild(o)}
+ const r=document.createElement("div");r.className="row";
+ const a=document.createElement("button");a.className="btn";a.id="vall";a.type="button";a.setAttribute("aria-pressed","false");a.textContent="전체 시안 보기";
+ const c=document.createElement("button");c.className="btn";c.id="vmine";c.type="button";c.textContent="내가 직접 고르기";
+ a.onclick=()=>{onlyFav=!onlyFav;a.setAttribute("aria-pressed",!onlyFav);a.textContent=onlyFav?"전체 시안 보기":"찜한 것만 보기";paint()};
+ c.onclick=()=>{history.replaceState(null,"",location.pathname+location.search);location.reload()};
+ r.append(a,c);b.appendChild(r);b.classList.add("on")}
+const hm=location.hash.match(/^#r=(.*)$/);
+if(hm){
+ const d=b64d(hm[1]);
+ if(d){view=true;document.body.classList.add("view");
+  const ok=[];let bad=0;d.p.forEach(k=>{const id=typeof k==="string"?byCode[norm(k)]:null;if(id){if(!ok.includes(id))ok.push(id)}else bad++});
+  ok.forEach(i=>fav.add(i));onlyFav=true;band({n:d.n,o:d.o,ok,bad});
+  $("#vall").setAttribute("aria-pressed","false")}
+ else{$("#imp").textContent="결과 링크를 읽지 못해 처음 화면으로 열었습니다.";$("#imp").classList.add("on")}
+}
+if(!view)restore();paint();
+</script></body></html>
