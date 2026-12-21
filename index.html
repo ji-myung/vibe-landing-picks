@@ -36,8 +36,21 @@ section{padding:0 0 24px}
 .cm{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;font-size:14px}
 .cm span{min-width:0}
 .cm b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.fav{min-height:44px;min-width:84px;border:1px solid var(--border,#e5e5e5);background:transparent;border-radius:var(--radius,8px);padding:6px 12px;font-size:15px;white-space:nowrap}
-.fav[aria-pressed=true]{background:var(--foreground,#171717);color:var(--background,#fff);border-color:var(--foreground,#171717)}
+body{--pick:#E11D48;--on-pick:#fff;--ink:#171717}
+.card.on{border-color:var(--pick);box-shadow:0 0 0 2px var(--pick)}
+.thw{position:relative}
+.hb{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);font-size:24px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.hb[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--on-pick)}
+.bdg{display:none;position:absolute;left:0;top:0;background:var(--pick);color:var(--on-pick);font-weight:800;font-size:14px;padding:6px 12px;border-radius:0 0 var(--radius,8px) 0;pointer-events:none}
+.card.on .bdg{display:block}
+.fw{padding:0 10px 10px}
+.fav{width:100%;min-height:52px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:var(--radius,8px);padding:8px 14px;font-size:17px;font-weight:800;white-space:nowrap}
+.fav[aria-pressed=true]{background:var(--pick);color:var(--on-pick);border-color:var(--pick)}
+.df .fav{flex:1;width:auto;min-width:0}
+.lk.flat{border:0;padding:0;margin:0}
+.lk.flat>summary{display:none}
+.auto .lk .in h2{display:none}
+.auto #cp,.auto #cph{display:none}
 .empty{display:none;padding:28px 0;color:var(--muted-foreground,#6b6b6b)}
 .empty.on{display:block}
 .res{padding:20px 0 28px;border-top:1px solid var(--border,#e5e5e5)}
@@ -87,7 +100,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .st .ir span:first-child{font-family:var(--m);color:var(--ac);width:40px}
 .st .ir span:nth-child(2){flex:1}
 .st .pn{border:1px solid var(--line);padding:22px}
-.view .fav,.view .tools,.view #resbox,.view .bar,.view .top{display:none}
+.view .fav,.view .hb,.view .fw,.view .tools,.view #resbox,.view .bar,.view .top{display:none}
 .band{display:none;background:var(--foreground,#171717);color:var(--background,#fff);padding:14px 16px;margin:0 -16px 8px}
 .band.on{display:block}
 .band b{display:block;font-size:19px;overflow-wrap:anywhere}
@@ -107,15 +120,14 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <div class="wrap">
 <div class="band" id="band" role="status"></div>
 <div class="top"><h1>vibe 랜딩 첫 화면 시안 — 마음에 드는 것을 골라 주세요</h1>
-<ol><li>마음에 드는 시안의 <b>찜</b>을 누릅니다.</li><li>시안을 누르면 크게 볼 수 있습니다.</li><li>맨 아래 <b>선택 완료</b>를 누르고, 만들어진 링크를 보내 주신 분께 전달합니다.</li></ol>
+<ol id="olink"><li>마음에 드는 시안의 <b>찜</b>을 누릅니다.</li><li>시안을 누르면 크게 볼 수 있습니다.</li><li>맨 아래 <b>선택 완료</b>를 누르고, 만들어진 링크를 보내 주신 분께 전달합니다.</li></ol>
+<p id="oauto" hidden><b>찜을 누르면 선택이 자동으로 전달됩니다. 따로 보내실 필요가 없습니다.</b> 시안을 누르면 크게 볼 수 있습니다.</p>
 <p>시안은 방향을 보기 위한 초안이며 사진·문구·수치는 예시입니다.</p></div>
 <div class="imp" id="imp" role="status"></div>
 <div class="tools"><button class="btn" id="only" aria-pressed="false">찜한 것만 보기</button><span class="msg" id="tot"></span></div>
 <main id="wall"></main>
 <div class="empty" id="empty">아직 찜한 시안이 없습니다. 위의 <b>찜한 것만 보기</b>를 다시 눌러 전체를 확인하세요.</div>
-<div class="res" id="resbox"><h2>결과 보내기</h2>
-<label for="nm">보내는 사람 이름 (선택)</label><input id="nm" type="text" maxlength="40" autocomplete="off">
-<label for="op">한 줄 의견 (선택)</label><input id="op" type="text" maxlength="300" autocomplete="off">
+<div class="res" id="resbox"><details class="lk flat" id="dt1" open><summary>링크로도 보내기</summary><div class="in"><h2>결과 보내기</h2>
 <div class="row"><button class="btn pri" id="cp2">선택 완료</button><span class="msg hint" id="cph"></span><span class="msg" id="cpm" role="status"></span></div>
 <div class="done" id="done"><h3>선택이 정리됐습니다</h3>
 <p id="dmsg"></p>
@@ -125,15 +137,15 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <h3>글로 보내기</h3>
 <label for="res">보낼 내용 (아래 글자를 그대로 복사해도 됩니다)</label>
 <textarea id="res" rows="6" readonly></textarea>
-<div class="row"><button class="btn" id="cpt">결과 복사</button></div></div>
+<div class="row"><button class="btn" id="cpt">결과 복사</button></div></div></div></details>
 <details id="dt2"><summary>받은 결과 확인하기</summary><div class="in"><label for="imptxt">받은 결과(또는 코드: 줄)를 붙여넣고 불러오기를 누르세요. 지금의 찜은 받은 결과로 바뀝니다.</label><textarea id="imptxt" rows="5"></textarea><div class="row"><button class="btn" id="load">불러오기</button><span class="msg" id="lm" role="status"></span></div></div></details>
 </div>
 <div class="bar"><span class="t" id="bn">찜 0개</span><button class="btn pri" id="cp">선택 완료</button><span class="m" id="bm" role="status"></span></div>
 </div>
 <dialog id="dlg"><div class="dh"><b id="dt"></b><button class="btn" id="dx" aria-label="닫기">닫기 ✕</button></div><div class="dv" id="dv"></div><div class="df"><button class="btn" id="dp">← 이전</button><button class="fav" id="dfv"></button><button class="btn" id="dn">다음 →</button></div></dialog>
 <script>
-// 구글 설문 연동: action 이 비어 있으면 전송하지 않는다.
-const FORM = { action: '', name: '', picks: '', opinion: '', link: '' }; // action = https://docs.google.com/forms/d/e/<ID>/formResponse, 나머지는 entry.<숫자>
+// 구글 설문 연동: action 이 비어 있으면 전송하지 않고 "결과 링크" 방식으로 동작한다.
+const FORM = { action: '', picks: '' }; // action = https://docs.google.com/forms/d/e/<ID>/formResponse, picks = 'entry.<숫자>'
 const F={nsk:["'Noto Serif KR',serif",700],nsk4:["'Noto Serif KR',serif",400],gb:["'Gowun Batang','Noto Serif KR',serif",700],gb4:["'Gowun Batang','Noto Serif KR',serif",400],pf:["'Playfair Display','Noto Serif KR',serif",700],cg:["'Cormorant Garamond','Gowun Batang',serif",600],bm:["'Bodoni Moda','Noto Serif KR',serif",700],dm:["'DM Serif Display','Gowun Batang',serif",400],af:["'Abril Fatface','Black Han Sans','Noto Serif KR',serif",400],nm:["'Nanum Myeongjo','Noto Serif KR',serif",800],nm4:["'Nanum Myeongjo','Noto Serif KR',serif",400],nsa:["'Noto Sans KR',sans-serif",700],nsb:["'Noto Sans KR',sans-serif",900],ns4:["'Noto Sans KR',sans-serif",400],nsl:["'Noto Sans KR',sans-serif",300],it:["'Inter Tight','Noto Sans KR',sans-serif",800],an:["Anton,'Black Han Sans','Noto Sans KR',sans-serif",400],bb:["'Bebas Neue','Black Han Sans','Noto Sans KR',sans-serif",400],os:["Oswald,'Black Han Sans','Noto Sans KR',sans-serif",600],bh:["'Black Han Sans','Noto Sans KR',sans-serif",400],ab:["'Archivo Black','Black Han Sans','Noto Sans KR',sans-serif",400],pm:["'IBM Plex Mono','Noto Sans KR',monospace",500],pm4:["'IBM Plex Mono','Noto Sans KR',monospace",400],cp:["'Courier Prime','Noto Sans KR',monospace",700],cp4:["'Courier Prime','Noto Sans KR',monospace",400]};
 const br=t=>t.replace(/\n/g,"<br>");
 const fit=(t,W,b)=>Math.min(b,Math.floor(W*.98/Math.max(...t.split("\n").map(l=>l.length))));
@@ -579,11 +591,11 @@ const norm=t=>String(t).trim().toUpperCase().replace(/\s+/g,"-");
 const byCode=Object.fromEntries(DISP.map(s=>[norm(s.id),s.id]));
 const fav=new Set();let onlyFav=false,cur=null,imported=null,view=false;
 const KEY="vibe-landing-pick-v1";
-function save(){if(view)return;try{localStorage.setItem(KEY,JSON.stringify({f:[...fav],n:$("#nm").value,o:$("#op").value}))}catch(_){}}
-function restore(){try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j){(j.f||[]).forEach(i=>{if(byId[i])fav.add(i)});$("#nm").value=j.n||"";$("#op").value=j.o||""}}catch(_){}}
+function save(){if(view)return;try{localStorage.setItem(KEY,JSON.stringify({f:[...fav]}))}catch(_){}}
+function restore(){try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j){(j.f||[]).forEach(i=>{if(byId[i])fav.add(i)})}}catch(_){}}
 function mk(s){const d=document.createElement("div");d.className="st";d.style.cssText=`--bg:${s.bg};--fg:${s.fg};--ac:${s.ac};--mu:${s.mu};--on:${s.on};--h:${s.h[0]};--hw:${s.h[1]};--b:${s.b[0]};--bw:${s.b[1]};--r:${s.r}px`;d.innerHTML=s.fn(s);return d}
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-$("#wall").innerHTML=GR.map((g,i)=>`<section data-g="${i}"><div class="sh"><b>${g.n}</b><small>${g.d}</small><span class="cn" data-cn="${i}"></span></div><div class="grid">${g.l.map(s=>`<article class="card" data-card="${esc(s.id)}"><div class="th" data-open="${esc(s.id)}" role="button" tabindex="0" aria-label="${esc(s.id+" "+s.name)} 크게 보기"></div><div class="cm"><span><b>${esc(s.id)}</b> ${esc(s.name)}</span><button class="fav" data-fav="${esc(s.id)}" aria-pressed="false">찜</button></div></article>`).join("")}</div></section>`).join("");
+$("#wall").innerHTML=GR.map((g,i)=>`<section data-g="${i}"><div class="sh"><b>${g.n}</b><small>${g.d}</small><span class="cn" data-cn="${i}"></span></div><div class="grid">${g.l.map(s=>`<article class="card" data-card="${esc(s.id)}"><div class="thw"><div class="th" data-open="${esc(s.id)}" role="button" tabindex="0" aria-label="${esc(s.id+" "+s.name)} 크게 보기"></div><span class="bdg" aria-hidden="true">찜</span><button class="hb" type="button" data-fav="${esc(s.id)}" aria-pressed="false" aria-label="${esc(s.id+" "+s.name)} 찜"></button></div><div class="cm"><span><b>${esc(s.id)}</b> ${esc(s.name)}</span></div><div class="fw"><button class="fav" type="button" data-fav="${esc(s.id)}" aria-pressed="false"></button></div></article>`).join("")}</div></section>`).join("");
 document.querySelectorAll(".th").forEach(t=>t.appendChild(mk(byId[t.dataset.open])));
 const ro=new ResizeObserver(es=>es.forEach(e=>{const w=e.contentRect.width;if(w)e.target.firstChild.style.transform=`scale(${w/1200})`}));
 document.querySelectorAll(".th").forEach(t=>ro.observe(t));
@@ -591,18 +603,18 @@ const dv=$("#dv"),dlg=$("#dlg");
 new ResizeObserver(es=>{const w=es[0].contentRect.width;if(dv.firstChild&&w)dv.firstChild.style.transform=`scale(${w/1200})`}).observe(dv);
 const favList=()=>DISP.filter(s=>fav.has(s.id));
 function text(){
- const l=favList(),nm=$("#nm").value.trim().replace(/\s+/g," "),op=$("#op").value.trim().replace(/\s+/g," ");
- return `[vibe 랜딩 시안 선택]\n이름: ${nm||"(미입력)"}\n찜(${l.length}개): ${l.length?l.map(s=>s.id+" "+s.name).join(", "):"없음"}\n의견: ${op||"(미입력)"}\n코드: VIBE1:${l.map(s=>norm(s.id)).join(",")}`}
-const favLabel=o=>o?"찜함 ✓":"찜";
+ const l=favList();
+ return `[vibe 랜딩 시안 선택]\n찜(${l.length}개): ${l.length?l.map(s=>s.id+" "+s.name).join(", "):"없음"}\n코드: VIBE1:${l.map(s=>norm(s.id)).join(",")}`}
+const favLabel=o=>o?"♥ 찜했어요 ✓":"♡ 찜하기";
 function paint(){
  $("#res").value=text();
- document.querySelectorAll("[data-fav]").forEach(b=>{const o=fav.has(b.dataset.fav);b.setAttribute("aria-pressed",o);b.textContent=favLabel(o)});
+ document.querySelectorAll("[data-fav]").forEach(b=>{const o=fav.has(b.dataset.fav);b.setAttribute("aria-pressed",o);b.textContent=b.classList.contains("hb")?(o?"♥":"♡"):favLabel(o)});
  let shown=0;
  document.querySelectorAll(".card").forEach(c=>{const o=fav.has(c.dataset.card);c.classList.toggle("on",o);const h=onlyFav&&!o;c.hidden=h;if(!h)shown++});
  GR.forEach((g,i)=>{const n=g.l.filter(s=>fav.has(s.id)).length;document.querySelector(`[data-cn="${i}"]`).textContent=`이 묶음에서 찜 ${n}개`;document.querySelector(`section[data-g="${i}"]`).hidden=onlyFav&&n==0});
  $("#only").setAttribute("aria-pressed",onlyFav);
  $("#empty").classList.toggle("on",onlyFav&&shown==0);
- $("#bn").textContent=`찜 ${fav.size}개`;
+ $("#bn").textContent=AUTO&&!view?`찜 ${fav.size}개 · ${pending||!sentAt?"자동으로 전달됩니다":failed?"전달하지 못했습니다. 링크로 보내 주세요":`전달됨 ✓ (${sentAt})`}`:`찜 ${fav.size}개`;
  ["#cp","#cp2"].forEach(q=>$(q).disabled=!fav.size);$("#cph").textContent=fav.size?"":"하나 이상 찜해 주세요";
  $("#tot").textContent=`전체 ${DISP.length}개 중 찜 ${fav.size}개`;
  if(cur){const o=fav.has(cur);$("#dfv").setAttribute("aria-pressed",o);$("#dfv").textContent=favLabel(o)}
@@ -610,7 +622,7 @@ function paint(){
 function show(id){cur=id;const s=byId[id];$("#dt").textContent=`${id} ${s.name}`;dv.innerHTML="";dv.appendChild(mk(s));if(dv.clientWidth)dv.firstChild.style.transform=`scale(${dv.clientWidth/1200})`;paint()}
 function open(id){if(!dlg.open)dlg.showModal();show(id)}
 function step(d){const v=DISP.filter(s=>s.id==cur||!onlyFav||fav.has(s.id));const i=v.findIndex(s=>s.id==cur);if(i<0||!v.length)return;show(v[(i+d+v.length)%v.length].id)}
-function toggle(id){hideDone();fav.has(id)?fav.delete(id):fav.add(id);save()}
+function toggle(id){hideDone();fav.has(id)?fav.delete(id):fav.add(id);save();schedule()}
 function say(t,fail){["#cpm","#bm"].forEach(q=>{$(q).textContent=t});$("#bm").classList.toggle("on",!!t)}
 let mt=0;
 async function copy(){
@@ -623,25 +635,37 @@ async function copy(){
  else{r.select();r.setSelectionRange(0,r.value.length);$("#resbox").scrollIntoView({block:"center"});say("자동 복사가 되지 않았습니다. 선택된 글자를 길게 눌러 복사해 주세요.")}
  clearTimeout(mt);if(ok)mt=setTimeout(()=>say(""),6000)}
 const b64e=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let t="";b.forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
-function b64d(x){try{x=x.replace(/-/g,"+").replace(/_/g,"/");while(x.length%4)x+="=";const t=atob(x),b=Uint8Array.from(t,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(b));if(!o||o.v!==1||!Array.isArray(o.p))return null;return{n:typeof o.n==="string"?o.n.slice(0,40):"",o:typeof o.o==="string"?o.o.slice(0,300):"",p:o.p.slice(0,500)}}catch(_){return null}}
+function b64d(x){try{x=x.replace(/-/g,"+").replace(/_/g,"/");while(x.length%4)x+="=";const t=atob(x),b=Uint8Array.from(t,c=>c.charCodeAt(0));const o=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(b));if(!o||o.v!==1||!Array.isArray(o.p))return null;return{p:o.p.slice(0,500)}}catch(_){return null}}
 const fromLink=t=>{const m=String(t).match(/#r=([A-Za-z0-9_-]+)/);return m?b64d(m[1]):null};
-const mkLink=()=>{const nm=$("#nm").value.trim().replace(/\s+/g," ").slice(0,40),op=$("#op").value.trim().replace(/\s+/g," ").slice(0,300);
- return{nm,op,url:location.origin+location.pathname+"#r="+b64e({v:1,n:nm,o:op,p:favList().map(s=>s.id)})}};
-let lastSent="";
+const mkLink=()=>({url:location.origin+location.pathname+"#r="+b64e({v:1,p:favList().map(s=>s.id)})});
+const AUTO=!!FORM.action;
+const favKey=()=>favList().map(s=>s.id).join("|");
+let lastSent=null,pending=false,failed=false,sentAt="",tm=0;
+const p2=n=>String(n).padStart(2,"0");
+function payload(){const l=favList(),d=new Date();
+ return `찜 ${l.length}개 | ${l.length?l.map(s=>s.id+" "+s.name).join(", "):"(모두 해제)"} | ${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`}
+function schedule(){
+ if(!AUTO||view)return;
+ clearTimeout(tm);
+ if(favKey()===lastSent){pending=false;paint();return}
+ pending=true;failed=false;paint();tm=setTimeout(()=>flush(false),2000)}
+function flush(beacon){
+ clearTimeout(tm);if(!pending)return;
+ const k=favKey();pending=false;
+ if(k===lastSent){paint();return}
+ const b=new URLSearchParams({[FORM.picks]:payload()});
+ lastSent=k;const d=new Date();sentAt=p2(d.getHours())+":"+p2(d.getMinutes());
+ if(beacon){try{navigator.sendBeacon(FORM.action,b)}catch(_){}}
+ else{fetch(FORM.action,{method:"POST",mode:"no-cors",body:b}).catch(()=>{lastSent=null;failed=true;paint()})}
+ paint()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush(true)});
+window.addEventListener("pagehide",()=>flush(true));
 function hideDone(){$("#done").classList.remove("on")}
 async function finish(){
  if(!fav.size){$("#cph").textContent="하나 이상 찜해 주세요";return}
  $("#res").value=text();
- const k=mkLink(),l=favList();$("#lnk").value=k.url;$("#lmsg").textContent="";
- let msg="";
- if(FORM.action){
-  msg="선택이 전달됐습니다. 아래 링크도 함께 보내 주시면 확실합니다.";
-  const picks=l.map(s=>s.id+" "+s.name).join(", "),key=JSON.stringify([k.nm,picks,k.op,k.url]);
-  if(key!==lastSent){lastSent=key;
-   const b=new URLSearchParams();if(FORM.name)b.set(FORM.name,k.nm);if(FORM.picks)b.set(FORM.picks,picks);if(FORM.opinion)b.set(FORM.opinion,k.op);if(FORM.link)b.set(FORM.link,k.url);
-   try{await fetch(FORM.action,{method:"POST",mode:"no-cors",body:b})}catch(_){}}
- }
- $("#dmsg").textContent=msg;$("#dmsg").hidden=!msg;
+ const k=mkLink();$("#lnk").value=k.url;$("#lmsg").textContent="";
+ $("#dmsg").textContent="";$("#dmsg").hidden=true;
  $("#sh").hidden=!navigator.share;
  $("#done").classList.add("on");$("#done").scrollIntoView({block:"center"})}
 async function copyLink(){
@@ -660,10 +684,8 @@ function load(){
  const dl=fromLink(t);const toks=dl?dl.p.map(String):parseCodes(t);let ok=[],bad=0;
  toks.forEach(k=>{const id=byCode[norm(k)];if(id){if(!ok.includes(id))ok.push(id)}else bad++});
  if(!ok.length){$("#lm").textContent=toks.length?`읽을 수 있는 시안이 없습니다. (읽지 못한 번호 ${bad}개)`:"코드를 찾지 못했습니다. 받은 글 전체를 붙여넣어 주세요.";return}
- fav.clear();ok.forEach(i=>fav.add(i));save();
- const nm=dl?dl.n:(t.match(/^\s*이름\s*:\s*(.*)$/m)||[])[1];const nn=nm&&nm.trim()&&nm.trim()!=="(미입력)"?nm.trim():"";
- const op=dl?dl.o:(t.match(/^\s*의견\s*:\s*(.*)$/m)||[])[1];const oo=op&&op.trim()&&op.trim()!=="(미입력)"?op.trim():"";
- $("#imp").innerHTML=`<b>${nn?esc(nn)+"님의 선택":"받은 선택"} ${ok.length}개</b>${oo?`<span>의견: ${esc(oo)}</span>`:""}${bad?`<span> (읽지 못한 번호 ${bad}개는 제외했습니다)</span>`:""}`;
+ fav.clear();ok.forEach(i=>fav.add(i));save();schedule();
+ $("#imp").innerHTML=`<b>받은 선택 ${ok.length}개</b>${bad?`<span> (읽지 못한 번호 ${bad}개는 제외했습니다)</span>`:""}`;
  $("#imp").classList.add("on");onlyFav=true;
  $("#lm").textContent=bad?`${ok.length}개를 불러왔습니다. 읽지 못한 번호 ${bad}개.`:`${ok.length}개를 불러왔습니다.`;
  paint();window.scrollTo(0,0)}
@@ -687,11 +709,9 @@ document.addEventListener("keydown",e=>{
  else if(dlg.open&&e.key==="ArrowLeft")step(-1);else if(dlg.open&&e.key==="ArrowRight")step(1)});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener("close",()=>{cur=null});
-["#nm","#op"].forEach(q=>$(q).addEventListener("input",()=>{hideDone();save();paint()}));
 function band(d){
  const b=$("#band");b.textContent="";
- const h=document.createElement("b");h.textContent=`${d.n?d.n+"님의 선택":"받은 선택"} ${d.ok.length}개`;b.appendChild(h);
- if(d.o){const o=document.createElement("span");o.textContent="의견: "+d.o;b.appendChild(o)}
+ const h=document.createElement("b");h.textContent=`받은 선택 ${d.ok.length}개`;b.appendChild(h);
  if(d.bad){const o=document.createElement("span");o.textContent=`일부 선택을 읽지 못했습니다(${d.bad}개)`;b.appendChild(o)}
  const r=document.createElement("div");r.className="row";
  const a=document.createElement("button");a.className="btn";a.id="vall";a.type="button";a.setAttribute("aria-pressed","false");a.textContent="전체 시안 보기";
@@ -704,9 +724,10 @@ if(hm){
  const d=b64d(hm[1]);
  if(d){view=true;document.body.classList.add("view");
   const ok=[];let bad=0;d.p.forEach(k=>{const id=typeof k==="string"?byCode[norm(k)]:null;if(id){if(!ok.includes(id))ok.push(id)}else bad++});
-  ok.forEach(i=>fav.add(i));onlyFav=true;band({n:d.n,o:d.o,ok,bad});
+  ok.forEach(i=>fav.add(i));onlyFav=true;band({ok,bad});
   $("#vall").setAttribute("aria-pressed","false")}
  else{$("#imp").textContent="결과 링크를 읽지 못해 처음 화면으로 열었습니다.";$("#imp").classList.add("on")}
 }
-if(!view)restore();paint();
+if(AUTO){document.body.classList.add("auto");$("#olink").hidden=true;$("#oauto").hidden=false;$("#cp").hidden=true;$("#cp2").textContent="결과 링크 만들기";const dt=$("#dt1");dt.classList.remove("flat");dt.open=false}
+if(!view)restore();lastSent=favKey();paint();
 </script></body></html>
